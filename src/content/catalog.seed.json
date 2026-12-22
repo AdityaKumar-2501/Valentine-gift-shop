@@ -1,0 +1,110 @@
+[
+  {
+    "id": "gift-blush-hour-bouquet",
+    "slug": "blush-hour-bouquet",
+    "name": "Blush Hour Bouquet",
+    "price": 48,
+    "categoryId": "flowers",
+    "shortDescription": "Hand-tied pink roses with a soft satin ribbon.",
+    "description": "A loose, hand-tied arrangement of pink garden roses and ranunculus, finished with a soft satin ribbon. Each bouquet varies a little with the season.",
+    "details": [
+      "12 seasonal pink garden roses & ranunculus stems",
+      "Wrapped in matte ivory parchment & mauve satin ribbon",
+      "Includes complimentary linen message card"
+    ],
+    "image": "/images/blush-bouquet.jpg",
+    "status": "published",
+    "featured": true,
+    "ribbonColor": "#f4d3de"
+  },
+  {
+    "id": "gift-sweet-on-you-truffles",
+    "slug": "sweet-on-you-truffles",
+    "name": "Sweet on You Truffles",
+    "price": 26,
+    "categoryId": "treats",
+    "shortDescription": "A dozen dark chocolate truffles in a heart-shaped box.",
+    "description": "A dozen dark chocolate truffles with a silky ganache center, nestled in a heart-shaped keepsake box. Contains milk and soy.",
+    "details": [
+      "12 artisan 70% dark chocolate ganache truffles",
+      "Cocoa-dusted, toasted hazelnut & espresso varieties",
+      "Presented in a dusty-rose rigid keepsake box"
+    ],
+    "image": "/images/sweet-truffles.jpg",
+    "status": "published",
+    "featured": true,
+    "ribbonColor": "#f2dec4"
+  },
+  {
+    "id": "gift-love-note-candle",
+    "slug": "love-note-candle",
+    "name": "Love Note Candle",
+    "price": 32,
+    "categoryId": "keepsakes",
+    "shortDescription": "A hand-poured candle with warm vanilla and soft rose.",
+    "description": "Soft rose and warm vanilla in a hand-poured soy candle. The lilac glass jar is pretty enough to keep long after the last burn.",
+    "details": [
+      "8 oz pure soy wax with braided cotton wick",
+      "Notes of warm vanilla bean, white rose & cedar",
+      "Approx. 45 hours burn time with brushed brass lid"
+    ],
+    "image": "/images/love-note-candle.jpg",
+    "status": "published",
+    "featured": true,
+    "ribbonColor": "#e2daf2"
+  },
+  {
+    "id": "gift-rosewater-bath-soak",
+    "slug": "rosewater-bath-soak",
+    "name": "Rosewater Bath Soak",
+    "price": 22,
+    "categoryId": "keepsakes",
+    "shortDescription": "Mineral salts infused with dried pink rose petals.",
+    "description": "A glass jar of rose-scented mineral salts and dried pink petals, made for a slow evening and a warm bath.",
+    "details": [
+      "Himalayan pink salt & organic dried Damask petals",
+      "Reusable glass apothecary jar with wooden lid",
+      "Includes mini beechwood bath scoop"
+    ],
+    "image": "/images/rosewater-bath-soak.jpg",
+    "status": "published",
+    "featured": true,
+    "ribbonColor": "#eadcf0"
+  },
+  {
+    "id": "gift-heirloom-heart-pendant",
+    "slug": "heirloom-heart-pendant",
+    "name": "Heirloom Heart Pendant",
+    "price": 68,
+    "categoryId": "keepsakes",
+    "shortDescription": "A dainty gold heart pendant on a fine everyday chain.",
+    "description": "A softly sculpted puffed heart cast in recycled vermeil gold, suspended on a delicate cable chain made to layer effortlessly from morning to evening.",
+    "details": [
+      "18k gold vermeil over sterling silver core",
+      "Adjustable 16–18 in delicate chain",
+      "Arrives in a velvet-lined keepsake pouch"
+    ],
+    "image": "/images/heart-pendant.jpg",
+    "status": "published",
+    "featured": false,
+    "ribbonColor": "#f4dfd2"
+  },
+  {
+    "id": "gift-parchment-memory-box",
+    "slug": "parchment-memory-box",
+    "name": "Parchment Memory Box",
+    "price": 38,
+    "categoryId": "keepsakes",
+    "shortDescription": "A linen box of blank scrolls for your favorite memories.",
+    "description": "Bound in warm ivory bookcloth and lined with soft blush paper, this keepsake box holds twenty-four parchment scrolls tied with burgundy silk twine for handwritten notes.",
+    "details": [
+      "24 deckle-edge ivory writing scrolls & silk twine",
+      "Rigid linen-bound box with subtle ribbon pull",
+      "Includes brass sealing stamp guide card"
+    ],
+    "image": "/images/memory-box.jpg",
+    "status": "published",
+    "featured": false,
+    "ribbonColor": "#f0dce4"
+  }
+]

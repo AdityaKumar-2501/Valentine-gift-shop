@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta data-k charset="utf-8">
+    <meta data-k name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-k>Petal &amp; Parcel</title>
+    <meta data-k name="claude:search"
+        content="A pastel Valentine’s gift catalog called Petal &amp; Parcel. Visitors drag gifts into a parcel in a small game, scroll an animated landing page where gifts burst from a parcel, then browse color-coded categories and open each gift; an admin view adds, edits and removes items.">
+    <link data-k rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap">
+    <style data-k>
+        :root {
+            --bg: #fff5f7;
+            --card: #fff;
+            --ink: #4a2b45;
+            --soft: #806079;
+            --rose: #f7a8bc;
+            --line: #f1dbe3;
+            box-sizing: border-box;
+            padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                color-scheme: dark;
+                --bg: #251b27;
+                --card: #322536;
+                --ink: #fbe9f1;
+                --soft: #c9aec3;
+                --line: #48364b
+            }
+        }
+
+        :root[data-theme=dark] {
+            color-scheme: dark;
+            --bg: #251b27;
+            --card: #322536;
+            --ink: #fbe9f1;
+            --soft: #c9aec3;
+            --line: #48364b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 Figtree, system-ui, sans-serif
+        }
+
+        main {
+            max-width: 1040px;
+            margin: auto;
+            padding: 24px 20px 60px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Young Serif', Georgia, serif;
+            font-weight: 400;
+            margin: 0;
+            line-height: 1.15
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 28px 0 40px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 8vw, 4.8rem)
+        }
+
+        .hero p {
+            color: var(--soft);
+            max-width: 38ch;
+            font-size: 1.1rem
+        }
+
+        button {
+            font: 600 .95rem Figtree, system-ui, sans-serif;
+            cursor: pointer;
+            border: 0;
+            border-radius: 99px;
+            padding: 10px 18px;
+            background: var(--rose);
+            color: #3d1f37
+        }
+
+        :focus-visible {
+            outline: 3px solid #9b6fd0;
+            outline-offset: 3px
+        }
+
+        .big {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            background: none;
+            padding: 0;
+            margin: auto
+        }
+
+        .big i {
+            position: absolute;
+            display: block
+        }
+
+        .box {
+            left: 30px;
+            bottom: 10px;
+            width: 160px;
+            height: 110px;
+            background: #ffc9d6;
+            border-radius: 8px 8px 20px 20px
+        }
+
+        .lid {
+            left: 18px;
+            bottom: 112px;
+            width: 184px;
+            height: 36px;
+            background: #f7a8bc;
+            border-radius: 10px;
+            animation: bob 3s ease-in-out infinite
+        }
+
+        .rib {
+            left: 98px;
+            bottom: 10px;
+            width: 24px;
+            height: 138px;
+            background: #e6dcfa;
+            animation: bob2 3s ease-in-out infinite
+        }
+
+        .heart {
+            position: absolute;
+            left: 100px;
+            top: 70px;
+            color: #ef7f9e;
+            font-style: normal;
+            pointer-events: none;
+            animation: rise 3.2s ease-out forwards
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-14px) rotate(-4deg)
+            }
+        }
+
+        @keyframes bob2 {
+            50% {
+                transform: scaleY(1.04)
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translate(0, 20px) scale(.5)
+            }
+
+            20% {
+                opacity: 1
+            }
+
+            to {
+                opacity: 0;
+                transform: translate(var(--x), -130px) rotate(var(--r))
+            }
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px
+        }
+
+        .chips button {
+            color: #4a2b45;
+            background: var(--c);
+            border: 2px solid transparent
+        }
+
+        .chips button[aria-pressed=true] {
+            border-color: var(--ink)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 26px
+        }
+
+        .gift {
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 0;
+            text-align: left;
+            overflow: hidden;
+            animation: pop .45s backwards;
+            transition: transform .25s
+        }
+
+        .gift:hover {
+            transform: translateY(-6px) rotate(-1deg)
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: scale(.92)
+            }
+        }
+
+        .art {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 170px;
+            background: var(--c);
+            font-size: 68px;
+            overflow: hidden
+        }
+
+        .art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .art:after {
+            content: '🎀';
+            position: absolute;
+            right: 14px;
+            top: 6px;
+            font-size: 34px;
+            transition: transform .3s
+        }
+
+        .gift:hover .art:after {
+            transform: rotate(18deg) scale(1.25)
+        }
+
+        .info {
+            display: block;
+            padding: 14px 18px 18px
+        }
+
+        .info h3 {
+            font-size: 1.2rem
+        }
+
+        .info b {
+            display: block;
+            margin-top: 6px
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 26px;
+            padding: 0;
+            width: min(420px, 92vw);
+            background: var(--card);
+            color: var(--ink);
+            overflow: hidden
+        }
+
+        dialog::backdrop {
+            background: #4a2b4588
+        }
+
+        dialog .art {
+            height: 240px
+        }
+
+        dialog .art:after {
+            display: none
+        }
+
+        dialog .info {
+            padding: 20px 24px 26px
+        }
+
+        .wrap {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            background: var(--c);
+            filter: brightness(.94);
+            animation: open .8s .25s cubic-bezier(.7, 0, .3, 1) forwards
+        }
+
+        .wrap.l {
+            left: 0;
+            border-right: 10px solid #fff9;
+            --to: -101%
+        }
+
+        .wrap.r {
+            right: 0;
+            border-left: 10px solid #fff9;
+            --to: 101%
+        }
+
+        @keyframes open {
+            to {
+                transform: translateX(var(--to))
+            }
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 22px;
+            margin: 20px 0;
+            display: grid;
+            gap: 12px
+        }
+
+        label {
+            display: grid;
+            gap: 4px;
+            font-weight: 600
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--ink);
+            width: 100%
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .ghost {
+            background: var(--line);
+            color: var(--ink)
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            margin-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            background: var(--ink);
+            color: var(--bg);
+            padding: 10px 20px;
+            border-radius: 99px;
+            z-index: 9
+        }
+
+        .toast:empty {
+            display: none
+        }
+
+        main {
+            max-width: none;
+            margin: 0;
+            padding: 0 0 40px;
+            overflow-x: clip
+        }
+
+        main.admin {
+            max-width: 760px;
+            margin: auto;
+            padding: 24px 20px 60px
+        }
+
+        .wide {
+            max-width: 1180px;
+            margin: auto;
+            padding: 90px 20px
+        }
+
+        .hero {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            justify-content: center;
+            text-align: center;
+            min-height: 94vh;
+            padding: 40px 20px
+        }
+
+        .hero h1 {
+            font-size: clamp(3.4rem, 12vw, 8.5rem)
+        }
+
+        .word {
+            display: inline-block;
+            white-space: nowrap
+        }
+
+        .ch {
+            display: inline-block;
+            animation: drop .7s cubic-bezier(.3, 1.6, .5, 1) backwards
+        }
+
+        @keyframes drop {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) rotate(-14deg)
+            }
+        }
+
+        .hero .big {
+            scale: 1.2;
+            margin: 30px auto
+        }
+
+        .band {
+            background: #e6dcfa;
+            color: #4a2b45;
+            transform: rotate(-2deg);
+            margin: 0 -20px;
+            overflow: hidden;
+            white-space: nowrap;
+            font: 2rem 'Young Serif', Georgia, serif;
+            padding: 14px 0
+        }
+
+        .band div {
+            display: inline-block;
+            animation: slide 30s linear infinite
+        }
+
+        .band span {
+            display: inline-block;
+            padding-right: .3em
+        }
+
+        @keyframes slide {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .scene {
+            height: 260vh;
+            --p: 0
+        }
+
+        .stage {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            padding-top: 7vh
+        }
+
+        .stage h2,
+        #gifts h2 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            text-align: center;
+            margin-bottom: 24px
+        }
+
+        .burst {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 5vh;
+            height: 220px
+        }
+
+        .still {
+            position: absolute;
+            left: calc(50% - 110px);
+            bottom: 0
+        }
+
+        .still .lid {
+            animation: none;
+            transform: translate(calc(var(--p)*130px), calc(var(--p)*20px)) rotate(calc(var(--p)*40deg))
+        }
+
+        .still .rib {
+            animation: none;
+            height: 110px
+        }
+
+        .fly {
+            --w: min(29vw, 180px);
+            position: absolute;
+            left: calc(50% - var(--w)/2);
+            bottom: 20px;
+            width: var(--w);
+            padding: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            opacity: calc(var(--p)*4);
+            transform: translate(calc(var(--p)*var(--x)*min(29vw, 240px)), calc(var(--p)*var(--y)*min(21vh, 180px))) rotate(calc(var(--p)*var(--r))) scale(calc(.3 + var(--p)*.7))
+        }
+
+        .fly .art {
+            height: min(17vh, 130px);
+            font-size: 52px
+        }
+
+        .fly b {
+            display: block;
+            padding: 8px;
+            font-size: .85rem
+        }
+
+        #gifts .chips {
+            justify-content: center
+        }
+
+        .grid {
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
+        }
+
+        .grid .art {
+            height: 230px;
+            font-size: 96px
+        }
+
+        .gift {
+            animation: none;
+            opacity: 0;
+            translate: 0 50px;
+            transition: transform .25s, opacity .6s, translate .6s
+        }
+
+        .gift.in {
+            opacity: 1;
+            translate: 0
+        }
+
+        :root {
+            --s1: #ffbdd2;
+            --s2: #ffe58f;
+            --s3: #bde3ff;
+            --s4: #bff3da;
+            --s5: #dccbff
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --s1: #5a2a40;
+                --s2: #54461c;
+                --s3: #1f3c57;
+                --s4: #1e4636;
+                --s5: #3c2f63
+            }
+        }
+
+        :root[data-theme=dark] {
+            --s1: #5a2a40;
+            --s2: #54461c;
+            --s3: #1f3c57;
+            --s4: #1e4636;
+            --s5: #3c2f63
+        }
+
+        .block {
+            margin: 16px;
+            border-radius: 44px;
+            --soft: var(--ink)
+        }
+
+        .hero.block {
+            background: var(--s1)
+        }
+
+        .hero .big {
+            scale: 1;
+            margin: 8px auto 0
+        }
+
+        .tray {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 660px
+        }
+
+        .tok {
+            width: 92px;
+            height: 92px;
+            border-radius: 24px;
+            padding: 6px;
+            background: var(--c);
+            color: #4a2b45;
+            font-size: 34px;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 0 #4a2b4533;
+            cursor: grab;
+            touch-action: none;
+            user-select: none
+        }
+
+        .tok img {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            pointer-events: none
+        }
+
+        .tok small {
+            display: block;
+            font-size: .7rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .tok.drag {
+            position: relative;
+            z-index: 5;
+            cursor: grabbing;
+            scale: 1.1
+        }
+
+        .tok.used {
+            opacity: .3;
+            pointer-events: none
+        }
+
+        .tally {
+            min-height: 3.2em;
+            font-weight: 600
+        }
+
+        .why {
+            background: var(--s2);
+            text-align: center;
+            padding: 70px 20px
+        }
+
+        .why h2 {
+            font-size: clamp(2rem, 6vw, 3.6rem)
+        }
+
+        .moods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 28px
+        }
+
+        .moods button {
+            width: min(290px, 100%);
+            border-radius: 28px;
+            padding: 26px;
+            background: var(--c);
+            color: #4a2b45;
+            transition: transform .25s
+        }
+
+        .moods button:hover {
+            transform: translateY(-8px) rotate(-2deg)
+        }
+
+        .moods strong {
+            display: block;
+            font: 400 1.5rem 'Young Serif', Georgia, serif
+        }
+
+        .scene.block {
+            background: var(--s3)
+        }
+
+        .stage p {
+            margin: -14px 12px 0
+        }
+
+        #gifts.block {
+            background: var(--s4);
+            margin: 16px;
+            max-width: none;
+            padding: 70px 20px
+        }
+
+        .grid {
+            max-width: 1140px;
+            margin: auto
+        }
+
+        #gifts>p {
+            text-align: center;
+            margin: -10px 0 24px
+        }
+
+        .band {
+            margin: 24px -20px
+        }
+
+        footer {
+            margin: 16px;
+            border-radius: 44px;
+            background: var(--s5);
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        footer h2 {
+            font-size: clamp(1.8rem, 5vw, 3rem)
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .wrap,
+            .heart {
+                display: none
+            }
+
+            .scene {
+                height: 100vh
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script type="application/json" id="data">[
+{"id":"1","name":"Blush rose bouquet","price":899,"cat":"Flowers","icon":"💐","desc":"A dozen pink roses, hand-tied with satin ribbon."},
+{"id":"2","name":"Truffle love box","price":649,"cat":"Sweets","icon":"🍫","desc":"Sixteen chocolate truffles in a keepsake box."},
+{"id":"3","name":"Memory jar","price":499,"cat":"Keepsakes","icon":"💌","desc":"A glass jar with little scrolls for your own love notes."},
+{"id":"4","name":"Cuddle bear","price":799,"cat":"Cosy","icon":"🧸","desc":"A soft, huggable bear with a tiny heart."},
+{"id":"5","name":"Heart pendant","price":1299,"cat":"Jewellery","icon":"💖","desc":"A dainty heart on a fine chain."},
+{"id":"6","name":"Candlelight set","price":579,"cat":"Cosy","icon":"🕯️","desc":"Three rose-scented candles for a slow evening."}
+]</script>
+    <script id="app">
+        (() => {
+            const C = { Flowers: '#ffd6e0', Sweets: '#ffe9bd', Keepsakes: '#e6dcfa', Cosy: '#d4efe1', Jewellery: '#d6e9fa' };
+            let items = JSON.parse(document.getElementById('data').textContent), filter = 'All', editing = null, photo = '', artifact = null, can = null, busy = false;
+            const root = document.createElement('main'), dlg = document.createElement('dialog'), note = document.createElement('div');
+            note.className = 'toast'; note.setAttribute('role', 'status'); document.body.append(root, dlg, note);
+            const $ = s => root.querySelector(s);
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+            const toast = t => { note.textContent = t; setTimeout(() => note.textContent = '', 3500) };
+            const art = i => `<span class="art" style="--c:${C[i.cat] || C.Cosy}">${/^data:image\//.test(i.photo) ? `<img src="${esc(i.photo)}" alt="">` : esc(i.icon || '🎁')}</span>`;
+            const price = i => '₹' + Number(i.price).toLocaleString('en-IN');
+            const isAdmin = () => location.hash === '#admin';
+
+            function render() { root.className = isAdmin() ? 'admin' : ''; isAdmin() ? admin() : shop() }
+
+            const parcel = '<i class="box"></i><i class="rib"></i><i class="lid"></i>';
+            const still = matchMedia('(prefers-reduced-motion:reduce)');
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
+            function shop() {
+                const word = (w, o) => `<span class="word">${[...w].map((ch, k) => `<span class="ch" style="animation-delay:${(o + k) * 60}ms">${ch}</span>`).join('')}</span>`;
+                const spots = [[-1, -1.2], [0, -2], [1, -1.2], [-1.2, -.15], [1.2, -.15]];
+                const band = Object.keys(C).join(' ♥ ') + ' ♥ ';
+                packed = [];
+                root.innerHTML = `<header class="hero block"><h1 aria-label="Petal &amp; Parcel">${word('Petal', 0)} ${word('&', 5)} ${word('Parcel', 6)}</h1><p>Little wrapped-up ways to say “I love you” this Valentine’s. Go on, pack one right now.</p><button class="big" aria-label="Send some hearts">${parcel}</button>
+<div class="tray">${items.slice(0, 6).map(i => `<button class="tok" data-add="${esc(i.id)}" style="--c:${C[i.cat] || C.Cosy}" aria-label="Add ${esc(i.name)} to the parcel">${/^data:image\//.test(i.photo) ? `<img src="${esc(i.photo)}" alt="" draggable="false">` : esc(i.icon || '🎁')}<small>${esc(i.name)}</small></button>`).join('')}</div>
+<p class="tally" aria-live="polite">${hint()}</p><button data-go>See all gifts</button></header>
+<div class="band" aria-hidden="true"><div>${`<span>${band.repeat(3)}</span>`.repeat(2)}</div></div>
+<section class="why block"><h2>Big feelings, small parcels</h2><p>Who are you spoiling this year?</p><div class="moods">${[['Flowers', 'The romantic', 'Still blushes at a bouquet.'], ['Sweets', 'The sweet tooth', 'Says “just one”. Never means it.'], ['Cosy', 'The cuddler', 'Steals your hoodie and the blanket.']].map(m => `<button style="--c:${C[m[0]]}" data-mood="${m[0]}"><strong>${m[1]}</strong>${m[2]}</button>`).join('')}</div></section>
+<section class="scene block"><div class="stage"><h2>Scroll to unwrap</h2><p>Keep going. The good stuff is inside.</p><div class="burst"><div class="big still">${parcel}</div>${items.slice(0, 5).map((i, n) => `<button class="fly" data-open="${esc(i.id)}" style="--x:${spots[n][0]};--y:${spots[n][1]};--r:${spots[n][0] * 7}deg">${art(i)}<b>${esc(i.name)}</b></button>`).join('')}</div></div></section>
+<section class="wide block" id="gifts"><h2>Find their gift</h2><p>Tap any parcel to peek inside.</p><nav class="chips" aria-label="Categories">${['All', ...Object.keys(C)].map(c => `<button style="--c:${C[c] || '#ffc9d6'}" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('')}</nav><div class="grid"></div></section>
+<footer><h2>14 February is closer than you think</h2><p>Pick something that says you were paying attention. With love, Petal &amp; Parcel.</p></footer>`;
+                grid(); scrub();
+            }
+            let packed = [];
+            function hint() { return `Drag ${Math.min(3, items.length)} gifts into the parcel, or just tap them.` }
+            function add(id) {
+                const goal = Math.min(3, items.length); if (packed.length >= goal || packed.includes(id)) return; packed.push(id);
+                [...root.querySelectorAll('.tok')].find(t => t.dataset.add === id).classList.add('used');
+                if (!still.matches) $('.big').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2,.85)' }, { transform: 'scale(1)' }], 350);
+                const total = '₹' + packed.reduce((s, k) => s + Number(items.find(i => i.id === k).price), 0).toLocaleString('en-IN');
+                const full = packed.length === goal; hearts(full ? 26 : 5);
+                $('.tally').innerHTML = full ? `Parcel packed! Your picks come to ${total}. <button data-again>Pack another</button>` : `${packed.length} of ${goal} packed, ${total} so far.`;
+            }
+            root.onpointerdown = e => {
+                const t = e.target.closest('.tok'); if (!t || e.button) return; const x = e.clientX, y = e.clientY; let moved = false; t.setPointerCapture(e.pointerId); t.classList.add('drag');
+                const end = () => { t.onpointermove = t.onpointerup = t.onpointercancel = null; t.classList.remove('drag'); t.style.translate = '' };
+                t.onpointermove = m => { const dx = m.clientX - x, dy = m.clientY - y; if (Math.hypot(dx, dy) > 6) moved = true; t.style.translate = `${dx}px ${dy}px` };
+                t.onpointerup = u => { const r = $('.big').getBoundingClientRect(), hit = u.clientX > r.left - 30 && u.clientX < r.right + 30 && u.clientY > r.top - 30 && u.clientY < r.bottom + 30; end(); if (!moved || hit) add(t.dataset.add) };
+                t.onpointercancel = end;
+            };
+            function grid() {
+                $('.grid').innerHTML = items.filter(i => filter === 'All' || i.cat === filter).map(i => `<button class="gift" data-open="${esc(i.id)}">${art(i)}<span class="info"><h3>${esc(i.name)}</h3><b>${price(i)}</b></span></button>`).join('') || '<p>No gifts here yet. Try another category.</p>';
+                root.querySelectorAll('.gift').forEach(g => io.observe(g));
+            }
+            function scrub() { const s = $('.scene'); if (!s) return; const r = s.getBoundingClientRect(); s.style.setProperty('--p', still.matches ? 1 : Math.max(0, Math.min(1, -r.top / (r.height - innerHeight) * 1.3 + .08))) }
+            addEventListener('scroll', scrub, { passive: true });
+
+            function hearts(n) { const b = $('.big'); if (!b) return; for (let k = 0; k < n; k++) { const h = document.createElement('i'); h.className = 'heart'; h.textContent = '♥'; h.style.cssText = `--x:${Math.random() * 180 - 90}px;--r:${Math.random() * 60 - 30}deg;font-size:${16 + Math.random() * 22}px;animation-delay:${k * 90}ms`; b.append(h); setTimeout(() => h.remove(), 4500) } }
+            setInterval(() => { if (!document.hidden) hearts(1) }, 900);
+
+            function admin() {
+                const head = `<div class="row"><h1>Manage gifts</h1><button class="ghost" data-shop>View shop</button></div>`;
+                if (!can) { root.innerHTML = head + `<p>${can === null ? 'Checking your access…' : 'Only the site owner can edit. Open this page while signed in to the owner’s Claude account.'}</p>`; return }
+                const e = items.find(i => i.id === editing) || {}; photo = e.photo || '';
+                root.innerHTML = head + `<div class="panel"><h2>${e.id ? 'Edit gift' : 'Add a gift'}</h2>
+<label>Name<input id="n" maxlength="60" value="${esc(e.name)}"></label>
+<label>Price (₹)<input id="p" type="number" min="1" value="${esc(e.price)}"></label>
+<label>Category<select id="c">${Object.keys(C).map(c => `<option${c === e.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
+<label>Description<textarea id="d" rows="3" maxlength="300">${esc(e.desc)}</textarea></label>
+<label>Emoji, used if there is no photo<input id="i" maxlength="4" value="${esc(e.icon || '🎁')}"></label>
+<label>Photo (optional)<input id="f" type="file" accept="image/*"></label>
+<div class="row"><button data-save>${e.id ? 'Save changes' : 'Add gift'}</button>${e.id ? '<button class="ghost" data-cancel>Cancel</button>' : ''}</div></div>
+<div class="panel">${items.map(i => `<div class="row"><span>${esc(i.icon)} <b>${esc(i.name)}</b> ${price(i)}</span><span><button class="ghost" data-edit="${esc(i.id)}">Edit</button> <button class="ghost" data-del="${esc(i.id)}">Delete</button></span></div>`).join('') || '<p>No gifts yet. Add your first one above.</p>'}</div>`;
+                $('#f').onchange = ev => { const file = ev.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = im.width * s; cv.height = im.height * s; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); photo = cv.toDataURL('image/jpeg', .8); toast('Photo ready') }; im.onerror = () => toast('That photo can’t be read. Try a JPG or PNG.'); im.src = r.result }; r.readAsDataURL(file) };
+            }
+
+            function page(next) {
+                const head = [...document.querySelectorAll('head [data-k]')].map(n => n.outerHTML).join('');
+                return '<!doctype html><html lang="en"><head>' + head + '</head><body>\x3cscript type="application/json" id="data">' + JSON.stringify(next).replace(/</g, '\\u003c') + '\x3c/script>' + document.getElementById('app').outerHTML + '</body></html>';
+            }
+            async function save(next, msg) {
+                if (busy) return; if (!artifact) { toast('Saving works only on the published page.'); return }
+                busy = true; toast('Saving…');
+                try { sessionStorage.setItem('toast', msg) } catch { }
+                try { await artifact.publish(page(next)); items = next; editing = null; render(); toast(msg) }
+                catch (err) { try { sessionStorage.removeItem('toast') } catch { } toast(err.code === 'conflict' ? 'The page changed elsewhere. Reload and try again.' : 'Couldn’t save. Check that you’re the owner, then try again.') }
+                busy = false;
+            }
+
+            root.onclick = ev => {
+                const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+                if (b.classList.contains('big')) hearts(14);
+                else if (d.add) { if (!ev.detail) add(d.add) }
+                else if ('again' in d) { packed = []; root.querySelectorAll('.tok').forEach(t => t.classList.remove('used')); $('.tally').textContent = hint() }
+                else if (d.mood) { filter = d.mood; root.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === filter)); grid(); $('#gifts').scrollIntoView({ behavior: 'smooth' }) }
+                else if (d.f) { filter = d.f; root.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); grid() }
+                else if ('go' in d) $('#gifts').scrollIntoView({ behavior: 'smooth' });
+                else if (d.open) { const i = items.find(x => x.id === d.open); dlg.innerHTML = `<div style="position:relative;--c:${C[i.cat] || C.Cosy}">${art(i)}<span class="wrap l"></span><span class="wrap r"></span></div><div class="info"><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><div class="row"><b>${price(i)}</b><button>Close</button></div></div>`; dlg.showModal() }
+                else if ('shop' in d) { location.hash = 'shop' }
+                else if (d.edit) { editing = d.edit; admin(); scrollTo(0, 0) }
+                else if ('cancel' in d) { editing = null; admin() }
+                else if (d.del) { if (b.textContent === 'Delete') { b.textContent = 'Confirm delete' } else save(items.filter(i => i.id !== d.del), 'Gift deleted') }
+                else if ('save' in d) {
+                    const v = id => $('#' + id).value.trim(); if (!v('n') || !(+v('p') > 0)) { toast('Add a name and a price above zero.'); return }
+                    const item = { id: editing || Date.now().toString(36), name: v('n'), price: +v('p'), cat: v('c'), desc: v('d'), icon: v('i') || '🎁', photo };
+                    save(editing ? items.map(i => i.id === editing ? item : i) : [item, ...items], editing ? 'Changes saved' : 'Gift added')
+                }
+            };
+            dlg.onclick = ev => { if (ev.target === dlg || ev.target.closest('button')) dlg.close() };
+            addEventListener('hashchange', render);
+            render(); hearts(5);
+            try { const t = sessionStorage.getItem('toast'); if (t) { sessionStorage.removeItem('toast'); toast(t) } } catch { }
+            (async () => { try { const use = n => window.claude?.use(n); artifact = await use('artifact') || null; const user = await use('user'); can = !!(artifact && await user?.canEdit()) } catch { can = false } if (isAdmin()) render() })();
+        })();
+    </script>
+</body>
+
+</html>
