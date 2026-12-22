@@ -15,8 +15,8 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="relative z-10 mx-auto max-w-[1260px] px-5 pt-10 pb-12 sm:px-8">
-      <div className="overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--surface-blush)] px-7 py-12 sm:px-12 sm:py-16">
+    <footer className="relative z-10 mx-auto max-w-[1260px] px-4 pt-6 pb-8 sm:px-8 sm:pt-10 sm:pb-12">
+      <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface-blush)] px-5 py-9 sm:rounded-[28px] sm:px-12 sm:py-16">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-strong)]/80 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-9 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-strong)]/80 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:pt-6">
           <BrandMark />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--ink-soft)]">
             <span>{siteConfig.footer.copyright}</span>

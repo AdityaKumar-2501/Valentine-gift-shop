@@ -40,7 +40,7 @@ export function GiftDetailContent({
       </RibbonCurtain>
 
       {/* Right editorial detail panel */}
-      <div className="flex flex-col justify-between p-7 sm:p-9 lg:p-11">
+      <div className="flex flex-col justify-between p-5 sm:p-9 lg:p-11">
         <div>
           <div className="flex items-center justify-between gap-3">
             <CategoryBadge categoryId={gift.categoryId} />
@@ -85,7 +85,7 @@ export function GiftDetailContent({
           )}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
+        <div className="mt-6 flex flex-col gap-2.5 pt-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Button
             variant="primary"
             size="md"

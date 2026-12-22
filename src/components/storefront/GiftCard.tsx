@@ -59,7 +59,7 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
               ? `${gift.name} added to parcel, add another`
               : `Add ${gift.name} to parcel`
           }
-          className="absolute right-3.5 bottom-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[var(--accent)] opacity-0 shadow-[0_8px_20px_rgba(45,25,32,0.14)] backdrop-blur-sm transition-all duration-250 group-hover:opacity-100 hover:bg-[var(--accent)] hover:text-white focus-visible:opacity-100"
+          className="absolute right-3 bottom-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[var(--accent)] opacity-100 shadow-[0_8px_20px_rgba(45,25,32,0.14)] backdrop-blur-sm transition-all duration-250 hover:bg-[var(--accent)] hover:text-white focus-visible:opacity-100 sm:right-3.5 sm:bottom-3.5 sm:opacity-0 sm:group-hover:opacity-100"
         >
           {inParcel ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
         </button>

@@ -41,7 +41,7 @@ export function Modal({
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -57,7 +57,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.36, ease: SILK_EASE }}
             className={cn(
-              'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[26px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_32px_90px_rgba(45,25,32,0.22)]',
+              'relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_32px_90px_rgba(45,25,32,0.22)] sm:rounded-[26px]',
               maxWidthClass,
             )}
           >

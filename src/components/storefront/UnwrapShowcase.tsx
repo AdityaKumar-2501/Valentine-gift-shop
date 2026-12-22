@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Gift, RotateCcw } from 'lucide-react';
 import { sectionsConfig } from '@/content/sections.config';
 import { formatPrice } from '@/lib/format';
+import { SILK_EASE } from '@/lib/motion';
 import type { GiftItem } from '@/types/catalog';
 
 interface UnwrapShowcaseProps {
@@ -26,18 +28,17 @@ const STICKY_TOP_PX = 74;
 const FULL_REVEAL_AT = 0.75; // 3/4 of scroll => full visibility (1) and settled grid
 
 /**
- * Scroll-linked unwrapping showcase.
- *
- * Driven directly via a monotonic rAF scroll calculation into CSS variables:
- *   - progress 0.00 -> opacity 0
- *   - progress 0.75 (3/4) -> opacity 1 (hard-clamped at 1 until the end)
- *   - Zero Framer Motion transform/opacity conflicts and zero React re-renders on scroll.
- *   - Hover lift lives strictly on the inner button via CSS.
+ * UnwrapShowcase:
+ * - Desktop (`lg:`): Scroll-scrubbed keepsake box where cards rise monotonically
+ *   from opacity 0 to 1 at 3/4 scroll and stay hard-clamped at 1.
+ * - Mobile & Tablet (`< lg`): Honest, tactile "Tap to unwrap" interactive box
+ *   that opens to reveal the 4 signature pieces in a crisp 2×2 grid.
  */
 export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
   const { unwrapShowcase } = sectionsConfig;
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [mobileOpened, setMobileOpened] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -49,7 +50,6 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
 
     const applyProgress = (p: number) => {
       const linear = Math.max(0, Math.min(1, p / FULL_REVEAL_AT));
-      // Smooth ease-out for movement; strictly monotonic 0 -> 1 for opacity
       const easedMove = 1 - Math.pow(1 - linear, 3);
       stage.style.setProperty('--unwrap-p', p.toFixed(4));
       stage.style.setProperty('--unwrap-op', linear.toFixed(4));
@@ -96,7 +96,7 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
   } as CSSProperties;
 
   return (
-    <section id="unwrap" className="relative z-10 mx-auto max-w-[1260px] px-5 sm:px-8">
+    <section id="unwrap" className="relative z-10 mx-auto max-w-[1260px] scroll-mt-20 px-4 sm:px-8">
       {/* Desktop scroll-scrubbed stage */}
       <div ref={containerRef} className="relative hidden h-[175vh] lg:block">
         <div
@@ -133,7 +133,6 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
                   style={cardStyle}
                   className="relative will-change-[transform,opacity] hover:z-30"
                 >
-                  {/* Pure CSS relative hover lift — zero conflict with scroll transform */}
                   <button
                     type="button"
                     onClick={() => onOpenGift(gift)}
@@ -202,46 +201,131 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
         </div>
       </div>
 
-      {/* Tablet & Mobile clean 2-column grid */}
-      <div className="rounded-[26px] border border-[var(--border)] bg-[var(--surface-blush)]/70 px-5 py-10 sm:px-8 lg:hidden">
+      {/* Mobile & Tablet interactive "Tap to unwrap" keepsake box */}
+      <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface-blush)]/75 px-4 py-9 sm:rounded-[26px] sm:px-8 sm:py-11 lg:hidden">
         <div className="text-center">
-          <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
-            ✦ {unwrapShowcase.eyebrow}
+          <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold tracking-[0.16em] text-[var(--accent)] uppercase sm:text-[11px]">
+            <span aria-hidden="true">✦</span>
+            <span>{unwrapShowcase.eyebrow}</span>
           </p>
-          <h2 className="mt-2 font-display text-3xl leading-[1.12] text-[var(--ink)]">
-            {unwrapShowcase.title}
+          <h2 className="mt-2 font-display text-[1.95rem] leading-[1.12] tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
+            {unwrapShowcase.mobileTitle}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-soft)]">
-            {unwrapShowcase.subtitle}
+          <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-[var(--ink-soft)] sm:text-sm">
+            {unwrapShowcase.mobileSubtitle}
           </p>
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-5">
-          {showcaseItems.map((gift) => (
-            <button
-              key={gift.id}
-              type="button"
-              onClick={() => onOpenGift(gift)}
-              className="group cursor-pointer overflow-hidden rounded-[18px] border border-[var(--border)] bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1"
+
+        {/* Revealed 2×2 gift grid */}
+        <AnimatePresence initial={false}>
+          {mobileOpened && (
+            <motion.div
+              key="mobile-gifts"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.48, ease: SILK_EASE }}
+              className="overflow-hidden"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[var(--surface-muted)]">
-                <img
-                  src={gift.image}
-                  alt={gift.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4">
+                {showcaseItems.map((gift, idx) => (
+                  <motion.button
+                    key={gift.id}
+                    type="button"
+                    onClick={() => onOpenGift(gift)}
+                    initial={{ opacity: 0, y: 22, scale: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 12, scale: 0.95 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: idx * 0.06,
+                      ease: SILK_EASE,
+                    }}
+                    className="group flex cursor-pointer flex-col overflow-hidden rounded-[16px] border border-[var(--border)] bg-white text-left shadow-[0_10px_24px_rgba(45,25,32,0.07)] active:scale-[0.98]"
+                  >
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--surface-muted)]">
+                      <img
+                        src={gift.image}
+                        alt={gift.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-3">
+                      <p className="font-display text-[13.5px] leading-snug text-[var(--ink)] sm:text-[15px]">
+                        {gift.name}
+                      </p>
+                      <div className="mt-1.5 flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[var(--accent)] tabular-nums">
+                          {formatPrice(gift.price)}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]/75" />
+                      </div>
+                    </div>
+                  </motion.button>
+                ))}
               </div>
-              <div className="p-3">
-                <p className="line-clamp-2 font-display text-sm leading-snug text-[var(--ink)]">
-                  {gift.name}
-                </p>
-                <p className="mt-1 text-xs font-medium text-[var(--accent)] tabular-nums">
-                  {formatPrice(gift.price)}
-                </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Tactile interactive keepsake box button */}
+        <div className="mt-7 flex flex-col items-center">
+          <button
+            type="button"
+            onClick={() => setMobileOpened((prev) => !prev)}
+            aria-expanded={mobileOpened}
+            aria-label={
+              mobileOpened
+                ? unwrapShowcase.mobileRewrapLabel
+                : unwrapShowcase.mobileUnwrapLabel
+            }
+            className="group flex cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          >
+            {/* Lid */}
+            <motion.div
+              animate={
+                mobileOpened
+                  ? { y: -18, x: -16, rotate: -9 }
+                  : { y: [0, -4, 0], x: 0, rotate: 0 }
+              }
+              transition={
+                mobileOpened
+                  ? { duration: 0.45, ease: SILK_EASE }
+                  : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }
+              }
+              className="relative z-20 -mb-1 flex h-8 w-[178px] items-center justify-center rounded-[10px] border border-[#e3c7d0] bg-[#f8e7ec] shadow-[0_8px_18px_rgba(115,28,55,0.11)]"
+            >
+              <div className="h-full w-4 bg-[var(--accent)]/90" />
+              <div className="absolute -top-3.5 flex items-center justify-center gap-0.5">
+                <span className="h-4 w-7 -rotate-12 rounded-[50%_50%_18%_50%] bg-[var(--accent)] shadow-sm" />
+                <span className="h-3 w-3 rounded-full bg-[#591329] shadow-sm" />
+                <span className="h-4 w-7 rotate-12 rounded-[50%_50%_50%_18%] bg-[var(--accent)] shadow-sm" />
               </div>
-            </button>
-          ))}
+            </motion.div>
+
+            {/* Box base */}
+            <div className="relative flex h-[68px] w-[162px] items-end justify-center overflow-hidden rounded-b-[14px] border border-[#e4ccd3] bg-[#fffaf7] shadow-[0_14px_30px_rgba(115,28,55,0.12)] transition-transform duration-200 group-active:scale-95">
+              <div className="h-full w-4 bg-[var(--accent)]/90" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-[var(--accent)]/12 to-transparent" />
+            </div>
+
+            <span className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-white shadow-[0_8px_20px_rgba(115,28,55,0.2)] transition group-hover:bg-[var(--accent-hover)]">
+              {mobileOpened ? (
+                <>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>{unwrapShowcase.mobileRewrapLabel}</span>
+                </>
+              ) : (
+                <>
+                  <Gift className="h-3.5 w-3.5" />
+                  <span>{unwrapShowcase.mobileUnwrapLabel}</span>
+                </>
+              )}
+            </span>
+          </button>
         </div>
       </div>
     </section>
   );
 }
+

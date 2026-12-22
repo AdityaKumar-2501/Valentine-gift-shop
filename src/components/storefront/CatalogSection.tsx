@@ -50,7 +50,7 @@ export function CatalogSection({
   return (
     <section
       id="gifts"
-      className="relative z-10 mx-auto max-w-[1260px] scroll-mt-24 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20"
+      className="relative z-10 mx-auto max-w-[1260px] scroll-mt-20 px-4 pt-10 pb-12 sm:scroll-mt-24 sm:px-8 sm:pt-14 sm:pb-20"
     >
       {/* Header row matching reference design */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -69,7 +69,7 @@ export function CatalogSection({
       <div
         role="tablist"
         aria-label="Filter gifts by category"
-        className="mt-7 flex flex-wrap items-center gap-2.5"
+        className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-2.5"
       >
         {filterTabs.map((tab) => {
           const isActive = activeCategory === tab.id;
@@ -106,11 +106,11 @@ export function CatalogSection({
       </div>
 
       {/* Responsive 3-column gift grid */}
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         {filteredGifts.length > 0 ? (
           <motion.div
             layout
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
               {filteredGifts.map((gift, idx) => (
