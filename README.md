@@ -38,9 +38,15 @@ Default local admin credentials (configured in `admin-app/.env.local`):
 - **Email:** `admin@petalandparcel.com`
 - **Password:** `petal-admin-2026`
 
+## Key Features
+- **Two Editions:** Defaults to year-round **`Gifting`** (`Birthdays · Anniversaries · Thank You · Housewarming · Just Because`) with **`Valentine Edition`** ready as a **Coming Soon** preview toggle.
+- **Natural Review Photos:** Customer snapshots under `public/images/reviews/` with tap-to-zoom lightbox and per-item review previews inside each gift modal.
+- **Showcase-to-Social Ordering:** Direct WhatsApp Business (`wa.me` pre-filled messages) and Instagram DM copy/open flows while website checkout is marked Coming Soon.
+- **Two-App Security Split:** Shoppers never see admin links (`/admin` returns 404). `admin-app/` runs independently with HMAC `HttpOnly` session cookies and a server-to-server proxy.
+
 ## Production Hosting
 
 Deploy the root folder and `admin-app/` as **two independent projects/domains** (e.g. `petalandparcel.com` and `admin.petalandparcel.com`):
 1. Set a strong shared `ADMIN_API_SECRET` in both projects' environment variables.
 2. In `admin-app`, set `STOREFRONT_API_URL` and `NEXT_PUBLIC_STOREFRONT_URL` to your public storefront URL, plus your real `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET`.
-3. On serverless hosts without a writable filesystem, swap the two functions in `src/lib/catalog-server.ts` for Supabase, Postgres, MongoDB, or Upstash KV.
+3. Connect **Upstash Redis** (free tier) from **Vercel Storage / Marketplace** to your **Main Storefront** project so `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set — `src/lib/catalog-server.ts` automatically uses Redis on Vercel and falls back to `src/content/catalog.seed.json` locally.

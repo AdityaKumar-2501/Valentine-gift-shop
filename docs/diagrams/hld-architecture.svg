@@ -46,9 +46,9 @@
   <text x="356" y="202" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">src/content/*.config.ts</text>
   <text x="356" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Single Source of Truth</text>
 
-  <rect x="466" y="182" width="223" height="44" rx="9" fill="#f7f1ee" stroke="#e4d6cf"/>
-  <text x="577" y="202" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">catalog-server.ts ↔ catalog.seed.json</text>
-  <text x="577" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Swap adapter for Redis / Supabase on Vercel</text>
+  <rect x="466" y="182" width="223" height="44" rx="9" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="577" y="201" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1f6a43">catalog-server.ts (Upstash Redis / JSON)</text>
+  <text x="577" y="216" text-anchor="middle" font-size="8.8" fill="#3a7c58">Redis on Vercel · JSON file locally</text>
 
   <!-- Column 2 Bottom: Standalone Admin App -->
   <rect x="242" y="264" width="465" height="128" rx="16" fill="#ffffff" stroke="#d5c6eb" stroke-width="1.5"/>
@@ -79,7 +79,7 @@
   <text x="855" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Copy &amp; paste order note</text>
 
   <rect x="776" y="236" width="158" height="36" rx="10" fill="#f7f1ee" stroke="#e4d6cf"/>
-  <text x="855" y="258" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">public/images/*.jpg</text>
+  <text x="855" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="#2d1920">public/images/ + reviews/</text>
 
   <!-- Connectors -->
   <line x1="172" y1="145" x2="260" y2="145" stroke="#731c37" stroke-width="1.6" marker-end="url(#arr)"/>

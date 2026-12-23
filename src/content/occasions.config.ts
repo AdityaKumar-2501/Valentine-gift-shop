@@ -1,42 +1,89 @@
 import type { OccasionMode, OccasionPreset, WeekDayItem } from '@/types/site';
 
 /**
- * OCCASION & VALENTINE WEEK CONFIGURATION
+ * EDITION CONFIGURATION
  *
- * Powers the live toggle between "The Valentine Week" (Feb 7–14) and
- * "14 Feb" across the announcement bar, hero, marquee, catalog, and footer.
- * Swap these presets to adapt the storefront for any season or festival week.
+ * `gifting` is the default live edition for year-round thoughtful gifting.
+ * `valentine-edition` stays built-in and ready to flip live (remove `isComingSoon`)
+ * whenever February arrives.
  */
-export const DEFAULT_OCCASION_MODE: OccasionMode = 'valentine-week';
+export const DEFAULT_OCCASION_MODE: OccasionMode = 'gifting';
 
 export const occasionPresets: Record<OccasionMode, OccasionPreset> = {
-  'valentine-week': {
-    id: 'valentine-week',
-    toggleLabel: 'Valentine Week',
-    announcementPrimary: 'THE VALENTINE WEEK',
-    announcementSecondary: 'FEB 7–14 · EVERY DAY, A LITTLE GESTURE',
-    heroEyebrow: 'THE VALENTINE WEEK · FEB 7–14',
-    catalogEyebrow: 'CURATED FOR THE VALENTINE WEEK',
-    catalogSubtitle: 'Flowers, treats & keepsakes for every day from Feb 7 to 14.',
-    marqueeHighlight: 'Seven days of gifting',
-    footerEyebrow: 'THE VALENTINE WEEK · FEB 7–14',
-    dateLabel: '7–14 February',
+  gifting: {
+    id: 'gifting',
+    toggleLabel: 'Gifting',
+    announcementPrimary: 'CURATED GIFTING EDIT',
+    announcementSecondary: 'BIRTHDAYS · ANNIVERSARIES · JUST BECAUSE',
+    heroEyebrow: 'THE GIFTING COLLECTION',
+    heroDescription:
+      'Flowers, sweet treats, and keepsakes thoughtfully wrapped for every occasion worth celebrating.',
+    catalogEyebrow: 'MADE FOR EVERY OCCASION',
+    catalogSubtitle:
+      'Timeless gifts wrapped with satin ribbon — order directly on WhatsApp or Instagram.',
+    marqueeHighlight: 'Made for every occasion',
+    footerEyebrow: 'THOUGHTFUL GIFTING STUDIO',
+    dateLabel: 'All Year',
+    showCountdown: false,
     targetIsoDate: '2027-02-07T00:00:00',
   },
-  'feb-14': {
-    id: 'feb-14',
-    toggleLabel: '14 Feb',
-    announcementPrimary: 'VALENTINE’S DAY EDIT',
-    announcementSecondary: 'FEBRUARY 14 · GIFTS FOR YOUR FAVORITE PEOPLE',
-    heroEyebrow: 'THE FEBRUARY 14 COLLECTION',
-    catalogEyebrow: 'MADE FOR FEBRUARY 14',
-    catalogSubtitle: 'Flowers, treats & little things to keep for the big day.',
-    marqueeHighlight: 'Made for February 14',
-    footerEyebrow: 'MADE FOR FEBRUARY 14',
-    dateLabel: '14 February',
-    targetIsoDate: '2027-02-14T00:00:00',
+  'valentine-edition': {
+    id: 'valentine-edition',
+    toggleLabel: 'Valentine Edition',
+    badgeLabel: 'Soon',
+    isComingSoon: true,
+    announcementPrimary: 'VALENTINE EDITION · COMING SOON',
+    announcementSecondary: 'FEB 7–14 · PREVIEW THE VALENTINE WEEK',
+    heroEyebrow: 'VALENTINE EDITION · COMING SOON',
+    heroDescription:
+      'A sneak peek at our upcoming Feb 7–14 Valentine Week edit — reserve early favorites via WhatsApp or Instagram.',
+    catalogEyebrow: 'VALENTINE EDITION PREVIEW',
+    catalogSubtitle: 'Flowers, treats & keepsakes for every day from Feb 7 to 14.',
+    marqueeHighlight: 'Valentine Edition coming soon',
+    footerEyebrow: 'VALENTINE EDITION · FEB 7–14',
+    dateLabel: '7–14 February',
+    showCountdown: true,
+    targetIsoDate: '2027-02-07T00:00:00',
   },
 };
+
+export const giftingOccasionDays: WeekDayItem[] = [
+  {
+    id: 'birthdays',
+    label: 'Birthdays',
+    date: 'Popular',
+    tagline: 'Bright blooms, sweet boxes, and lasting keepsakes for their day.',
+    suggestedCategoryId: 'all',
+  },
+  {
+    id: 'anniversaries',
+    label: 'Anniversaries',
+    date: 'Classic',
+    tagline: 'Romantic stems and heirloom pieces wrapped like a memory.',
+    suggestedCategoryId: 'flowers',
+  },
+  {
+    id: 'thank-you',
+    label: 'Thank You',
+    date: 'Warm',
+    tagline: 'Small-batch truffles and calm scents that say it effortlessly.',
+    suggestedCategoryId: 'treats',
+  },
+  {
+    id: 'housewarming',
+    label: 'Housewarming',
+    date: 'Home',
+    tagline: 'Hand-poured candles and bath rituals for slow evenings.',
+    suggestedCategoryId: 'keepsakes',
+  },
+  {
+    id: 'just-because',
+    label: 'Just Because',
+    date: 'Any day',
+    tagline: 'The best surprises never wait for a calendar date.',
+    suggestedCategoryId: 'all',
+  },
+];
 
 export const valentineWeekDays: WeekDayItem[] = [
   {

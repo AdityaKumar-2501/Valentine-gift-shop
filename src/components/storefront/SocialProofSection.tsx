@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { BadgeCheck, Eye, Star } from 'lucide-react';
+import { BadgeCheck, Camera, Eye, Star } from 'lucide-react';
+import { Modal } from '@/components/ui/Modal';
 import { socialConfig } from '@/content/social.config';
 import { SILK_EASE, SOFT_VIEWPORT } from '@/lib/motion';
-import type { SocialStat } from '@/types/site';
+import type { ReviewItem, SocialStat } from '@/types/site';
 
 function CountUpStat({ stat }: { stat: SocialStat }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,11 +63,12 @@ function formatStatNumber(value: number, decimals = 0): string {
 
 /**
  * Editorial Social Proof & Customer Reviews section.
- * Displays animated visitor/order counts, a gentle live-browser pulse,
- * and crisp verified review cards — all sourced from `src/content/social.config.ts`.
+ * Renders animated visitor/order counts, a subtle live pulse, natural buyer
+ * review photos (with tap-to-zoom lightbox), and verified quote cards.
  */
 export function SocialProofSection() {
   const [liveCount, setLiveCount] = useState(socialConfig.liveVisitorsCount);
+  const [lightboxReview, setLightboxReview] = useState<ReviewItem | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -131,7 +133,7 @@ export function SocialProofSection() {
         </p>
       </div>
 
-      {/* Reviews grid */}
+      {/* Reviews grid with natural customer snapshots */}
       <div className="mt-7 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {socialConfig.reviews.map((review, index) => (
           <motion.article
@@ -144,34 +146,56 @@ export function SocialProofSection() {
               delay: Math.min(index * 0.06, 0.28),
               ease: SILK_EASE,
             }}
-            className="flex flex-col justify-between rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_8px_28px_rgba(45,25,32,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[0_18px_40px_rgba(115,28,55,0.08)] sm:p-6"
+            className="flex flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_8px_28px_rgba(45,25,32,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[0_18px_40px_rgba(115,28,55,0.08)]"
           >
             <div>
-              {/* Rating + occasion pill */}
-              <div className="flex items-center justify-between gap-2">
-                <div
-                  className="flex items-center gap-0.5 text-[var(--accent)]"
-                  aria-label={`${review.rating} out of 5 stars`}
+              {/* Natural buyer photo snapshot (if present) */}
+              {review.photo && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxReview(review)}
+                  aria-label={`View customer photo from ${review.author}`}
+                  className="group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[var(--surface-muted)]"
                 >
-                  {Array.from({ length: 5 }).map((_, starIdx) => (
-                    <Star
-                      key={starIdx}
-                      className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]"
-                    />
-                  ))}
-                </div>
-                <span className="rounded-full bg-[var(--surface-blush)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
-                  {review.dateLabel}
-                </span>
-              </div>
+                  <img
+                    src={review.photo}
+                    alt={`${review.giftName} shared by ${review.author}`}
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <span className="font-tag absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[10.5px] font-semibold text-[var(--accent)] shadow-sm backdrop-blur-sm">
+                    <Camera className="h-3 w-3" />
+                    <span>Customer photo</span>
+                  </span>
+                </button>
+              )}
 
-              <p className="mt-4 text-[14px] leading-[1.68] text-[var(--ink)]">
-                “{review.quote}”
-              </p>
+              <div className="p-5 sm:p-6">
+                {/* Rating + occasion pill */}
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className="flex items-center gap-0.5 text-[var(--accent)]"
+                    aria-label={`${review.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: 5 }).map((_, starIdx) => (
+                      <Star
+                        key={starIdx}
+                        className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]"
+                      />
+                    ))}
+                  </div>
+                  <span className="font-tag rounded-full bg-[var(--surface-blush)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                    {review.dateLabel}
+                  </span>
+                </div>
+
+                <p className="mt-4 text-[14px] leading-[1.68] text-[var(--ink)]">
+                  “{review.quote}”
+                </p>
+              </div>
             </div>
 
             {/* Reviewer footer */}
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+            <div className="mx-5 mb-5 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4 sm:mx-6 sm:mb-6">
               <div className="flex min-w-0 items-center gap-3">
                 <span
                   style={{ backgroundColor: review.avatarBg }}
@@ -196,6 +220,46 @@ export function SocialProofSection() {
           </motion.article>
         ))}
       </div>
+
+      {/* Tap-to-zoom lightbox for customer photos */}
+      <Modal
+        open={Boolean(lightboxReview)}
+        onClose={() => setLightboxReview(null)}
+        maxWidthClass="max-w-xl"
+        ariaLabel={
+          lightboxReview
+            ? `Customer photo by ${lightboxReview.author}`
+            : 'Customer photo'
+        }
+      >
+        {lightboxReview && (
+          <div className="overflow-hidden">
+            {lightboxReview.photo && (
+              <img
+                src={lightboxReview.photo}
+                alt={`${lightboxReview.giftName} shared by ${lightboxReview.author}`}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            )}
+            <div className="p-6">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-bold text-[var(--ink)]">
+                  {lightboxReview.author}{' '}
+                  <span className="font-normal text-[var(--ink-muted)]">
+                    · {lightboxReview.location}
+                  </span>
+                </p>
+                <span className="font-tag rounded-full bg-[var(--surface-blush)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                  {lightboxReview.giftName}
+                </span>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-soft)]">
+                “{lightboxReview.quote}”
+              </p>
+            </div>
+          </div>
+        )}
+      </Modal>
     </section>
   );
 }

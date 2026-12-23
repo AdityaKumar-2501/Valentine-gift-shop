@@ -116,28 +116,37 @@ export function GiftDetailContent({
           {giftReviews.length > 0 && (
             <div className="mt-5 rounded-[16px] border border-[var(--border)] bg-[var(--bg)] p-4">
               {giftReviews.slice(0, 1).map((review) => (
-                <div key={review.id}>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-3 w-3 fill-[var(--accent)] text-[var(--accent)]"
-                        />
-                      ))}
+                <div key={review.id} className="flex items-start gap-3.5">
+                  {review.photo && (
+                    <img
+                      src={review.photo}
+                      alt={`${gift.name} shared by ${review.author}`}
+                      className="h-16 w-16 shrink-0 rounded-[12px] border border-[var(--border)] object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className="h-3 w-3 fill-[var(--accent)] text-[var(--accent)]"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] font-medium text-[var(--accent)]">
+                        {review.dateLabel}
+                      </span>
                     </div>
-                    <span className="text-[11px] font-medium text-[var(--accent)]">
-                      {review.dateLabel}
-                    </span>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--ink)]">
+                      “{review.quote}”
+                    </p>
+                    <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]">
+                      <span className="text-[var(--ink)]">{review.author}</span>
+                      <BadgeCheck className="h-3 w-3 text-[var(--accent)]" />
+                      <span>· {review.location}</span>
+                    </p>
                   </div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink)]">
-                    “{review.quote}”
-                  </p>
-                  <p className="mt-2 flex items-center gap-1 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span className="text-[var(--ink)]">{review.author}</span>
-                    <BadgeCheck className="h-3 w-3 text-[var(--accent)]" />
-                    <span>· {review.location}</span>
-                  </p>
                 </div>
               ))}
             </div>

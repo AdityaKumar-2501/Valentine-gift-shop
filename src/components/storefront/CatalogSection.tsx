@@ -2,11 +2,11 @@
 
 import { useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import { GiftCard } from '@/components/storefront/GiftCard';
 import { OccasionToggle } from '@/components/ui/OccasionToggle';
 import { useOccasion } from '@/context/OccasionContext';
 import { categoriesConfig } from '@/content/categories.config';
-import { valentineWeekDays } from '@/content/occasions.config';
 import { sectionsConfig } from '@/content/sections.config';
 import { cn } from '@/lib/format';
 import { SILK_EASE, TACTILE_SPRING } from '@/lib/motion';
@@ -26,7 +26,7 @@ export function CatalogSection({
   onOpenGift,
 }: CatalogSectionProps) {
   const { catalog } = sectionsConfig;
-  const { mode, preset, activeWeekDay, setActiveWeekDay } = useOccasion();
+  const { preset, stripItems, activeWeekDay, setActiveWeekDay } = useOccasion();
 
   const filteredGifts = useMemo(() => {
     if (activeCategory === 'all') return gifts;
@@ -56,7 +56,7 @@ export function CatalogSection({
       id="gifts"
       className="relative z-10 mx-auto max-w-[1260px] scroll-mt-20 px-4 pt-10 pb-12 sm:scroll-mt-24 sm:px-8 sm:pt-14 sm:pb-16"
     >
-      {/* Header row with reactive occasion toggle */}
+      {/* Header row with reactive Gifting / Valentine Edition toggle */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
@@ -66,8 +66,8 @@ export function CatalogSection({
             {catalog.title}
           </h2>
           <p className="mt-2 text-sm text-[var(--ink-soft)]">
-            {mode === 'valentine-week' && activeWeekDay
-              ? `${activeWeekDay.label} (${activeWeekDay.date}) — ${activeWeekDay.tagline}`
+            {activeWeekDay
+              ? `${activeWeekDay.label} — ${activeWeekDay.tagline}`
               : preset.catalogSubtitle}
           </p>
         </div>
@@ -78,50 +78,64 @@ export function CatalogSection({
         />
       </div>
 
-      {/* Valentine Week day strip — appears seamlessly when Valentine Week mode is active */}
+      {/* Coming Soon banner when previewing Valentine Edition */}
       <AnimatePresence initial={false}>
-        {mode === 'valentine-week' && (
+        {preset.isComingSoon && (
           <motion.div
-            key="week-strip"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.36, ease: SILK_EASE }}
-            className="overflow-hidden"
+            key="valentine-coming-soon"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3, ease: SILK_EASE }}
+            className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-blush)]/85 px-4 py-3 text-xs text-[var(--accent)] sm:px-5"
           >
-            <div className="mt-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {valentineWeekDays.map((day) => {
-                const selected = activeWeekDay?.id === day.id;
-                return (
-                  <button
-                    key={day.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveWeekDay(day);
-                      onCategoryChange(day.suggestedCategoryId);
-                    }}
-                    className={cn(
-                      'font-tag inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200',
-                      selected
-                        ? 'border-[var(--accent)] bg-[var(--surface-blush)] text-[var(--accent)] shadow-[0_4px_14px_rgba(115,28,55,0.08)]'
-                        : 'border-[var(--border)] bg-white text-[var(--ink-soft)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]',
-                    )}
-                  >
-                    <span className="font-semibold">{day.label}</span>
-                    <span className="text-[10.5px] opacity-65">{day.date}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <span className="inline-flex items-center gap-2 font-medium">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                <strong>Valentine Edition is coming soon (Feb 7–14).</strong>{' '}
+                Preview the days below or message us on WhatsApp to pre-book.
+              </span>
+            </span>
+            <span className="font-tag rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold tracking-[0.06em] uppercase">
+              Preview
+            </span>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Occasion / Valentine Week pill strip */}
+      <div className="mt-5 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {stripItems.map((day) => {
+          const selected = activeWeekDay?.id === day.id;
+          return (
+            <button
+              key={day.id}
+              type="button"
+              onClick={() => {
+                setActiveWeekDay(day);
+                onCategoryChange(day.suggestedCategoryId);
+              }}
+              className={cn(
+                'font-tag inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200',
+                selected
+                  ? 'border-[var(--accent)] bg-[var(--surface-blush)] text-[var(--accent)] shadow-[0_4px_14px_rgba(115,28,55,0.08)]'
+                  : 'border-[var(--border)] bg-white text-[var(--ink-soft)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]',
+              )}
+            >
+              <span>{day.label}</span>
+              <span className="text-[10.5px] font-medium opacity-65">
+                {day.date}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       {/* Category filter pills with shared animated layout indicator */}
       <div
         role="tablist"
         aria-label="Filter gifts by category"
-        className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-2.5"
+        className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-2.5"
       >
         {filterTabs.map((tab) => {
           const isActive = activeCategory === tab.id;

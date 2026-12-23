@@ -1,6 +1,6 @@
 # Petal & Parcel — Technical Architecture Documentation (HLD, Flows & LLD)
 
-> **Version:** 1.0 (Current State)  
+> **Version:** 1.1 (Updated for Gifting Default, Valentine Edition Preview, Review Photos & Upstash Redis Adapter)  
 > **Date:** December 2026  
 > **Apps:** Public Storefront (root `/`) + Standalone Private Admin Studio (`admin-app/`)  
 > **Stack:** Next.js 15 (App Router) · React 19 · TypeScript 5.8 · Tailwind CSS v4.0.14 · Framer Motion 12 · Lucide React
@@ -24,7 +24,7 @@
 
 ## 1. Overview & Goals
 
-**Petal & Parcel** is a modern, motion-rich, content-driven gifting showcase built for **The Valentine Week (Feb 7–14)** and **14 Feb** gifting campaigns.
+**Petal & Parcel** is a modern, motion-rich, content-driven gifting showcase built with **everyday `Gifting`** as the default live edition and **`Valentine Edition`** ready as a **Coming Soon** preview toggle.
 
 ### Core Product Principles
 - **Editorial Showcase First:** Replaces playful/emoji-heavy layouts with cohesive studio photography (`public/images/`), warm blush/ivory/burgundy tokens, expressive Google Fonts (`DynaPuff`, `Fredoka`, `Plus Jakarta Sans`, `Pacifico`), and smooth GPU-accelerated animations.
@@ -67,7 +67,7 @@ flowchart LR
 | Environment | Public Storefront | Private Admin App | Persistence |
 | --- | --- | --- | --- |
 | **Local Development** | `http://localhost:3000` (root folder) | `http://localhost:3001` (`admin-app/`) | Local JSON file (`src/content/catalog.seed.json`) |
-| **Production (Vercel)** | Vercel Project 1 (Root: `./`) e.g. `store.domain.com` | Vercel Project 2 (Root: `admin-app`) e.g. `admin.domain.com` | Replace `catalog-server.ts` with Upstash Redis or Supabase (Vercel FS is read-only) |
+| **Production (Vercel)** | Vercel Project 1 (Root: `./`) e.g. `store.domain.com` | Vercel Project 2 (Root: `admin-app`) e.g. `admin.domain.com` | **Upstash Redis / Vercel KV REST API** (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) |
 
 ### 2.3 Key Architectural Boundaries
 1. **Browser-to-Storefront:** Shoppers can only read `published` gifts via `GET /api/catalog`. Draft gifts are filtered out server-side before the response leaves the server.
@@ -91,8 +91,8 @@ flowchart TD
     START["Visitor opens /"] --> LOAD["SSR renders seed catalog"]
     LOAD --> FETCH["CatalogContext calls GET /api/catalog"]
     FETCH --> TOGGLE{"OccasionToggle"}
-    TOGGLE -->|"Valentine Week"| WEEK["8-day strip + week framing"]
-    TOGGLE -->|"14 Feb"| DAY14["Single-day framing"]
+    TOGGLE -->|"Gifting (default)"| WEEK["5 year-round occasion pills + live framing"]
+    TOGGLE -->|"Valentine Edition (Soon)"| DAY14["Coming Soon banner + 8-day Feb 7-14 strip"]
     WEEK --> GRID["Animated GiftCard Grid"]
     DAY14 --> GRID
 ```
@@ -183,20 +183,24 @@ Petal & Parcel/
 ├── tsconfig.json                          # Excludes node_modules, test_demo, admin-app
 ├── docs/
 │   └── ARCHITECTURE.md                    # This HLD / Flows / LLD documentation
-├── public/images/                         # 7 editorial product & hero studio photos (.jpg)
+├── public/images/                         # 7 studio photos + 3 natural review photos
 │   ├── hero-parcel.jpg
 │   ├── blush-bouquet.jpg
 │   ├── sweet-truffles.jpg
 │   ├── love-note-candle.jpg
 │   ├── rosewater-bath-soak.jpg
 │   ├── heart-pendant.jpg
-│   └── memory-box.jpg
+│   ├── memory-box.jpg
+│   └── reviews/                           # Candid customer-style review snapshots
+│       ├── review-bouquet.jpg
+│       ├── review-truffles.jpg
+│       └── review-candle.jpg
 ├── src/
 │   ├── content/                           # SINGLE SOURCE OF TRUTH (rebrand here)
 │   │   ├── site.config.ts                 # Brand, SEO, currency, WA/IG contact, footer
 │   │   ├── theme.config.ts                # Colors, radii, motion feature toggles
 │   │   ├── sections.config.ts             # Hero, marquee, mood, unwrap & catalog copy
-│   │   ├── occasions.config.ts            # Valentine Week vs 14 Feb presets & 8 days
+│   │   ├── occasions.config.ts            # Gifting (default) & Valentine Edition (Soon) presets + strips
 │   │   ├── categories.config.ts           # Category pills, tints & mood card copy
 │   │   ├── social.config.ts               # Visitor stats, live count & linked reviews
 │   │   └── catalog.seed.json              # Product catalog seed (API read/write store)
@@ -204,7 +208,7 @@ Petal & Parcel/
 │   │   ├── catalog.ts                     # GiftItem, Category, GiftStatus, ParcelSelection
 │   │   └── site.ts                        # SiteConfig, SectionsConfig, Occasion*, Social*
 │   ├── lib/
-│   │   ├── catalog-server.ts              # Disk JSON adapter (swap for DB on serverless)
+│   │   ├── catalog-server.ts              # Upstash Redis / Vercel KV REST + local JSON adapter
 │   │   ├── contact.ts                     # WhatsApp deep-link & message formatters
 │   │   ├── format.ts                      # cn(), formatPrice(), slugify(), getDaysUntil()
 │   │   ├── image.ts                       # Client-side canvas JPEG image compressor
@@ -212,7 +216,7 @@ Petal & Parcel/
 │   │   └── storage.ts                     # Safe localStorage helpers (parcel & note)
 │   ├── context/
 │   │   ├── CatalogContext.tsx             # Live gift fetch, parcel bag CRUD & toast state
-│   │   └── OccasionContext.tsx            # Active mode ('valentine-week'|'feb-14') & day
+│   │   └── OccasionContext.tsx            # Active edition ('gifting'|'valentine-edition') & strip item
 │   ├── components/
 │   │   ├── Providers.tsx                  # MotionConfig + OccasionProvider + CatalogProvider
 │   │   ├── ui/                            # BrandMark, Button, CategoryBadge, Modal, OccasionToggle, Toast
@@ -274,11 +278,13 @@ Petal & Parcel/
 | `reviewCount` | `number` | No | Review total shown next to star rating |
 
 #### `ReviewItem` (`src/types/site.ts`)
-Linked to a gift via **`giftId`**, enabling each review to appear in both the global `SocialProofSection` and inside that exact gift's detail modal & `/gifts/[slug]` page.
+Linked to a gift via **`giftId`**, enabling each review to appear in both the global `SocialProofSection` (with full candid `photo` + tap-to-zoom lightbox when present) and inside that exact gift's detail modal & `/gifts/[slug]` page (compact thumbnail + quote).
 
 #### `OccasionPreset` & `WeekDayItem` (`src/types/site.ts`)
-- `OccasionMode`: `'valentine-week' | 'feb-14'` (default: `'valentine-week'`).
-- `valentineWeekDays`: 8 entries (`Rose Day` through `Valentine's Day`), each carrying `id`, `label`, `date`, `tagline`, and `suggestedCategoryId` for smart category filtering.
+- `OccasionMode`: `'gifting' | 'valentine-edition'` (default: `'gifting'`).
+- `OccasionPreset` includes `badgeLabel?`, `isComingSoon?`, `heroDescription`, and `showCountdown` so `Gifting` runs cleanly year-round while `Valentine Edition` displays a **Soon** badge, preview banner, and Feb 7 countdown.
+- `giftingOccasionDays`: 5 year-round occasions (`Birthdays`, `Anniversaries`, `Thank You`, `Housewarming`, `Just Because`).
+- `valentineWeekDays`: 8 entries (`Rose Day` through `Valentine's Day`), each carrying `suggestedCategoryId` for smart category filtering.
 
 ### 4.3 Module Responsibilities & Key Patterns
 
@@ -295,10 +301,10 @@ Linked to a gift via **`giftId`**, enabling each review to appear in both the gl
 
 | Method | Endpoint | Auth | Behavior & Status Codes |
 | --- | --- | --- | --- |
-| `GET` | `/api/catalog` | Optional `x-admin-secret` | Without secret: `200 { gifts }` containing **only `published`** items. With valid secret: `200 { gifts }` containing **all** items. |
-| `POST` | `/api/catalog` | Required `x-admin-secret` | Validates `name` & `price > 0`, generates `id`/`slug`, prepends item, writes store → `201 { gift, gifts }`. Errors: `400`, `401`, `500`. |
-| `PUT` | `/api/catalog` | Required `x-admin-secret` | Requires `id`; partially updates fields or toggles `status` → `200 { gifts }`. Errors: `400`, `401`, `404`, `500`. |
-| `DELETE` | `/api/catalog?id={id}` | Required `x-admin-secret` | Filters out matching `id`, writes store → `200 { gifts }`. Errors: `400`, `401`, `500`. |
+| `GET` | `/api/catalog` | Optional `x-admin-secret` | Returns `Cache-Control: no-store`. Without secret: `200 { gifts }` containing **only `published`** items. With valid secret: `200 { gifts, storageMode }` containing **all** items. |
+| `POST` | `/api/catalog` | Required `x-admin-secret` | Validates `name` & `price > 0`, generates `id`/`slug`, prepends item, writes store → `201 { gift, gifts, storageMode }`. Errors: `400`, `401`, `503` (`READ_ONLY_FS`), `500`. |
+| `PUT` | `/api/catalog` | Required `x-admin-secret` | Requires `id`; partially updates fields or toggles `status` → `200 { gifts, storageMode }`. Errors: `400`, `401`, `404`, `503` (`READ_ONLY_FS`), `500`. |
+| `DELETE` | `/api/catalog?id={id}` | Required `x-admin-secret` | Filters out matching `id`, writes store → `200 { gifts, storageMode }`. Errors: `400`, `401`, `503` (`READ_ONLY_FS`), `500`. |
 
 ### 5.2 Standalone Admin App API (`admin-app/src/app/api/*`)
 
@@ -375,6 +381,12 @@ To repurpose the entire storefront for a new brand, holiday, or product line wit
 **Storefront (`.env.local` or Vercel Project 1):**
 ```env
 ADMIN_API_SECRET=<long-random-secret-1>
+
+# Required on Vercel (serverless filesystem is read-only).
+# Added automatically when connecting Upstash Redis from Vercel Storage/Marketplace.
+UPSTASH_REDIS_REST_URL=<upstash-rest-url>
+UPSTASH_REDIS_REST_TOKEN=<upstash-rest-token>
+# (Legacy Vercel KV names KV_REST_API_URL / KV_REST_API_TOKEN are also supported.)
 ```
 
 **Admin App (`admin-app/.env.local` or Vercel Project 2):**
@@ -409,7 +421,7 @@ npm run dev
 
 | Area | Current State | Production Recommendation |
 | --- | --- | --- |
-| **Catalog Persistence** | Reads/writes `src/content/catalog.seed.json` via `fs` (works locally; Vercel serverless FS is read-only) | Replace the 2 functions in `src/lib/catalog-server.ts` with **Upstash Redis** or **Supabase Postgres** |
+| **Catalog Persistence** | Built-in dual adapter in `src/lib/catalog-server.ts`: uses **Upstash Redis / Vercel KV REST** automatically when env vars are present, else local `catalog.seed.json` (returns clear `503` on Vercel if Redis isn't connected yet) | Connect free **Upstash Redis** in Vercel Storage → Main Storefront project and redeploy |
 | **Image Uploads** | Base64 JPEG data URLs stored inline in JSON | Upload product photos to **Cloudinary**, **Supabase Storage**, or **Vercel Blob** and save CDN URLs |
 | **Orders & Payments** | Showcase-to-social (`wa.me` & Instagram DM); website checkout marked **Coming Soon** | Add Razorpay / Stripe checkout + persistent orders table when ready |
 | **Reviews & Analytics** | Seeded stats & reviews in `src/content/social.config.ts` | Back with a real database table + Vercel Analytics / GA4 |

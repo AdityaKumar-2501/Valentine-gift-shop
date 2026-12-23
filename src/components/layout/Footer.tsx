@@ -37,7 +37,7 @@ export function Footer() {
             <p className="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
               <span aria-hidden="true">✦</span>
               <span>{preset.footerEyebrow}</span>
-              {daysLeft !== null && daysLeft > 0 && (
+              {preset.showCountdown && daysLeft !== null && daysLeft > 0 && (
                 <>
                   <span aria-hidden="true" className="opacity-45">
                     ·

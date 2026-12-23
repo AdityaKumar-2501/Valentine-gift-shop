@@ -56,7 +56,7 @@ export function HeroSection() {
             transition={{ duration: 0.72, delay: 0.34, ease: SILK_EASE }}
             className="mt-5 max-w-[34ch] text-[14.5px] leading-[1.62] text-[var(--ink-soft)] sm:mt-7 sm:text-[15.5px] sm:leading-[1.65]"
           >
-            {hero.description}
+            {preset.heroDescription}
           </motion.p>
 
           <motion.div

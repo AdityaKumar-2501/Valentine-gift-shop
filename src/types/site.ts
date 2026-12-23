@@ -131,19 +131,23 @@ export interface SectionsConfig {
   };
 }
 
-export type OccasionMode = 'valentine-week' | 'feb-14';
+export type OccasionMode = 'gifting' | 'valentine-edition';
 
 export interface OccasionPreset {
   id: OccasionMode;
   toggleLabel: string;
+  badgeLabel?: string;
+  isComingSoon?: boolean;
   announcementPrimary: string;
   announcementSecondary: string;
   heroEyebrow: string;
+  heroDescription: string;
   catalogEyebrow: string;
   catalogSubtitle: string;
   marqueeHighlight: string;
   footerEyebrow: string;
   dateLabel: string;
+  showCountdown: boolean;
   targetIsoDate: string;
 }
 
@@ -176,6 +180,7 @@ export interface ReviewItem {
   occasionTag: string;
   giftName: string;
   quote: string;
+  photo?: string;
 }
 
 export interface SocialConfig {
