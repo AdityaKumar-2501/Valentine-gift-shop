@@ -6,23 +6,38 @@ export const dynamic = 'force-dynamic';
 function getStorefrontConfig() {
   const baseUrl = (
     process.env.STOREFRONT_API_URL ?? 'http://localhost:3000'
-  ).replace(/\/$/, '');
-  const secret = process.env.ADMIN_API_SECRET ?? '';
+  )
+    .trim()
+    .replace(/\/$/, '');
+  const secret = (process.env.ADMIN_API_SECRET ?? '').trim();
   return { baseUrl, secret };
 }
 
 async function requireSession() {
   const session = await getServerSession();
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Session expired. Please sign in again.' },
+      { status: 401 },
+    );
   }
   return null;
 }
 
+async function parseUpstreamResponse(res: Response) {
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return {
+      error: `Storefront API returned HTTP ${res.status} (non-JSON response). Check STOREFRONT_API_URL and storefront deployment logs.`,
+    };
+  }
+}
+
 /**
  * Server-to-server proxy to the main storefront's protected `/api/catalog`.
- * The `ADMIN_API_SECRET` header is attached strictly on the server and never
- * exposed to the browser bundle.
+ * `ADMIN_API_SECRET` is attached strictly server-side and never sent to browsers.
  */
 export async function GET() {
   const authError = await requireSession();
@@ -34,14 +49,12 @@ export async function GET() {
       cache: 'no-store',
       headers: { 'x-admin-secret': secret },
     });
-    const data = await res.json();
+    const data = await parseUpstreamResponse(res);
     return NextResponse.json(data, { status: res.status });
   } catch {
     return NextResponse.json(
       {
-        error:
-          'Could not reach storefront API. Make sure the main site is running at ' +
-          baseUrl,
+        error: `Could not reach storefront API at ${baseUrl}. Verify STOREFRONT_API_URL is correct and the storefront is running.`,
       },
       { status: 502 },
     );
@@ -62,12 +75,13 @@ export async function POST(request: NextRequest) {
         'x-admin-secret': secret,
       },
       body,
+      cache: 'no-store',
     });
-    const data = await res.json();
+    const data = await parseUpstreamResponse(res);
     return NextResponse.json(data, { status: res.status });
   } catch {
     return NextResponse.json(
-      { error: 'Failed to create gift on storefront.' },
+      { error: `Failed to reach storefront API at ${baseUrl} to create gift.` },
       { status: 502 },
     );
   }
@@ -87,12 +101,13 @@ export async function PUT(request: NextRequest) {
         'x-admin-secret': secret,
       },
       body,
+      cache: 'no-store',
     });
-    const data = await res.json();
+    const data = await parseUpstreamResponse(res);
     return NextResponse.json(data, { status: res.status });
   } catch {
     return NextResponse.json(
-      { error: 'Failed to update gift on storefront.' },
+      { error: `Failed to reach storefront API at ${baseUrl} to update gift.` },
       { status: 502 },
     );
   }
@@ -110,13 +125,14 @@ export async function DELETE(request: NextRequest) {
       {
         method: 'DELETE',
         headers: { 'x-admin-secret': secret },
+        cache: 'no-store',
       },
     );
-    const data = await res.json();
+    const data = await parseUpstreamResponse(res);
     return NextResponse.json(data, { status: res.status });
   } catch {
     return NextResponse.json(
-      { error: 'Failed to delete gift on storefront.' },
+      { error: `Failed to reach storefront API at ${baseUrl} to delete gift.` },
       { status: 502 },
     );
   }

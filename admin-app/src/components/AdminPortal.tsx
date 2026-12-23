@@ -122,20 +122,29 @@ export function AdminPortal() {
   };
 
   const handleToggleStatus = async (gift: GiftItem) => {
+    setApiError('');
     const nextStatus = gift.status === 'published' ? 'draft' : 'published';
-    const res = await fetch('/api/catalog', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: gift.id, status: nextStatus }),
-    });
-    const data = (await res.json()) as { gifts?: GiftItem[]; error?: string };
-    if (res.ok && data.gifts) {
-      setGifts(data.gifts);
-      flash(
-        nextStatus === 'published'
-          ? `“${gift.name}” published`
-          : `“${gift.name}” moved to draft`,
-      );
+    try {
+      const res = await fetch('/api/catalog', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: gift.id, status: nextStatus }),
+      });
+      const data = (await res.json()) as { gifts?: GiftItem[]; error?: string };
+      if (!res.ok) {
+        setApiError(data.error ?? 'Could not update gift visibility.');
+        return;
+      }
+      if (data.gifts) {
+        setGifts(data.gifts);
+        flash(
+          nextStatus === 'published'
+            ? `“${gift.name}” published`
+            : `“${gift.name}” moved to draft`,
+        );
+      }
+    } catch {
+      setApiError('Network error while updating gift visibility.');
     }
   };
 
@@ -437,7 +446,11 @@ export function AdminPortal() {
         open={modalOpen}
         editingGift={editingGift}
         saving={saving}
-        onClose={() => setModalOpen(false)}
+        errorMessage={apiError}
+        onClose={() => {
+          setApiError('');
+          setModalOpen(false);
+        }}
         onSave={handleSaveGift}
         onDelete={handleDelete}
       />

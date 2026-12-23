@@ -16,6 +16,7 @@ interface GiftFormModalProps {
   open: boolean;
   editingGift: GiftItem | null;
   saving: boolean;
+  errorMessage?: string;
   onClose: () => void;
   onSave: (payload: Partial<GiftItem> & { id?: string }) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
@@ -25,6 +26,7 @@ export function GiftFormModal({
   open,
   editingGift,
   saving,
+  errorMessage,
   onClose,
   onSave,
   onDelete,
@@ -336,6 +338,12 @@ export function GiftFormModal({
                 </button>
               </div>
             </div>
+
+            {errorMessage && (
+              <div className="mt-5 rounded-[12px] border border-[#f5c6cf] bg-[#fce8ec] px-4 py-3 text-xs leading-relaxed font-medium text-[#9b1c36]">
+                {errorMessage}
+              </div>
+            )}
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
               <div>
