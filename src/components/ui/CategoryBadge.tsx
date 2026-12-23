@@ -22,7 +22,7 @@ export function CategoryBadge({
         color: category.badgeText,
       }}
       className={cn(
-        'inline-flex items-center rounded-full px-3 py-1 text-[12px] font-medium tracking-[0.01em] whitespace-nowrap',
+        'font-tag inline-flex items-center rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.01em] whitespace-nowrap',
         floating && 'shadow-[0_4px_14px_rgba(45,25,32,0.08)] backdrop-blur-sm',
         className,
       )}

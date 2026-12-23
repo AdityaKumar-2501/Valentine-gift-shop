@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 278" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#731c37"/>
+    </marker>
+  </defs>
+  <rect width="920" height="278" rx="18" fill="#fffaf7" stroke="#eedfe4" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="13.5" font-weight="700" fill="#2d1920">Showcase-to-Social Ordering Flow (WhatsApp Business &amp; Instagram DM)</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="102" width="150" height="72" rx="12" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="103" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">Shopper Picks Gift</text>
+  <text x="103" y="148" text-anchor="middle" font-size="9.5" fill="#6a545c">Card · Modal · /gifts/[slug]</text>
+  <text x="103" y="162" text-anchor="middle" font-size="8.8" fill="#731c37">Orders &amp; reviews visible</text>
+
+  <!-- Path A: Single gift WA -->
+  <rect x="234" y="54" width="214" height="50" rx="11" fill="#ffffff" stroke="#e0c7cf"/>
+  <text x="341" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">Path A: Direct Gift Order</text>
+  <text x="341" y="92" text-anchor="middle" font-size="9.3" fill="#6a545c">buildGiftOrderMessage(gift)</text>
+
+  <!-- Path B: Saved parcel -->
+  <rect x="234" y="114" width="214" height="52" rx="11" fill="#ffffff" stroke="#e0c7cf"/>
+  <text x="341" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">Path B: Saved Parcel Drawer</text>
+  <text x="341" y="152" text-anchor="middle" font-size="9.3" fill="#6a545c">localStorage qty + handwritten note</text>
+
+  <!-- Path C: Instagram DM -->
+  <rect x="234" y="176" width="214" height="50" rx="11" fill="#f3effa" stroke="#dcd1ee"/>
+  <text x="341" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="#5e2144">Path C: Instagram DM</text>
+  <text x="341" y="214" text-anchor="middle" font-size="9.3" fill="#6a545c">“Copy for DM” → Clipboard</text>
+
+  <!-- Targets -->
+  <rect x="520" y="64" width="176" height="84" rx="12" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="608" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1f6a43">WhatsApp Business</text>
+  <text x="608" y="114" text-anchor="middle" font-size="9.5" fill="#3a7c58">wa.me pre-filled chat</text>
+  <text x="608" y="130" text-anchor="middle" font-size="9" fill="#3a7c58">Items · Subtotal · Card note</text>
+
+  <rect x="520" y="164" width="176" height="62" rx="12" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="608" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#731c37">Instagram Page</text>
+  <text x="608" y="210" text-anchor="middle" font-size="9.5" fill="#6a545c">Paste message into DM</text>
+
+  <!-- End -->
+  <rect x="742" y="102" width="150" height="72" rx="12" fill="#731c37"/>
+  <text x="817" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fffaf7">Order Confirmed</text>
+  <text x="817" y="149" text-anchor="middle" font-size="9.3" fill="#f6d5df">Wrap &amp; deliver parcel</text>
+
+  <!-- Arrows -->
+  <path d="M178 124 L206 124 L206 79 L232 79" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="178" y1="140" x2="232" y2="140" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M178 156 L206 156 L206 201 L232 201" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M448 79 L484 79 L484 96 L518 96" fill="none" stroke="#1f6a43" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M448 140 L484 140 L484 122 L518 122" fill="none" stroke="#1f6a43" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="448" y1="201" x2="518" y2="201" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M696 106 L720 106 L720 128 L740 128" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M696 195 L720 195 L720 148 L740 148" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text x="28" y="256" font-size="10" fill="#846871">Direct website checkout is clearly marked “Coming Soon” across the announcement bar, gift modals, parcel drawer, and /contact page.</text>
+</svg>

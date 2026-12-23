@@ -5,7 +5,7 @@
     "name": "Blush Hour Bouquet",
     "price": 48,
     "categoryId": "flowers",
-    "shortDescription": "Hand-tied pink roses with a soft satin ribbon.",
+    "shortDescription": "A loose, hand-tied arrangement of pink garden roses and ranunculus, finished w",
     "description": "A loose, hand-tied arrangement of pink garden roses and ranunculus, finished with a soft satin ribbon. Each bouquet varies a little with the season.",
     "details": [
       "12 seasonal pink garden roses & ranunculus stems",
@@ -15,7 +15,10 @@
     "image": "/images/blush-bouquet.jpg",
     "status": "published",
     "featured": true,
-    "ribbonColor": "#f4d3de"
+    "ribbonColor": "#f4d3de",
+    "ordersCount": 642,
+    "rating": 4.9,
+    "reviewCount": 148
   },
   {
     "id": "gift-sweet-on-you-truffles",
@@ -33,7 +36,10 @@
     "image": "/images/sweet-truffles.jpg",
     "status": "published",
     "featured": true,
-    "ribbonColor": "#f2dec4"
+    "ribbonColor": "#f2dec4",
+    "ordersCount": 518,
+    "rating": 4.9,
+    "reviewCount": 112
   },
   {
     "id": "gift-love-note-candle",
@@ -51,7 +57,10 @@
     "image": "/images/love-note-candle.jpg",
     "status": "published",
     "featured": true,
-    "ribbonColor": "#e2daf2"
+    "ribbonColor": "#e2daf2",
+    "ordersCount": 439,
+    "rating": 4.8,
+    "reviewCount": 96
   },
   {
     "id": "gift-rosewater-bath-soak",
@@ -69,7 +78,10 @@
     "image": "/images/rosewater-bath-soak.jpg",
     "status": "published",
     "featured": true,
-    "ribbonColor": "#eadcf0"
+    "ribbonColor": "#eadcf0",
+    "ordersCount": 384,
+    "rating": 4.9,
+    "reviewCount": 81
   },
   {
     "id": "gift-heirloom-heart-pendant",
@@ -87,7 +99,10 @@
     "image": "/images/heart-pendant.jpg",
     "status": "published",
     "featured": false,
-    "ribbonColor": "#f4dfd2"
+    "ribbonColor": "#f4dfd2",
+    "ordersCount": 297,
+    "rating": 5,
+    "reviewCount": 64
   },
   {
     "id": "gift-parchment-memory-box",
@@ -105,6 +120,9 @@
     "image": "/images/memory-box.jpg",
     "status": "published",
     "featured": false,
-    "ribbonColor": "#f0dce4"
+    "ribbonColor": "#f0dce4",
+    "ordersCount": 360,
+    "rating": 4.9,
+    "reviewCount": 79
   }
 ]

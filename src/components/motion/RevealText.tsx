@@ -16,7 +16,7 @@ interface RevealTextProps {
  */
 export function RevealText({ children, delay = 0, className }: RevealTextProps) {
   return (
-    <span className="block overflow-hidden pt-[0.06em] pb-[0.24em] -mb-[0.2em]">
+    <span className="block overflow-hidden pt-[0.12em] pb-[0.48em] -mb-[0.34em]">
       <motion.span
         className={className ? `block ${className}` : 'block'}
         initial={{ y: '115%', opacity: 0.001 }}

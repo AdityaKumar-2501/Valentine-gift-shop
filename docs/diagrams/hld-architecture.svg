@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#731c37"/>
+    </marker>
+    <marker id="arr-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#9a6e7c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="980" height="430" rx="18" fill="#fffaf7" stroke="#eedfe4" stroke-width="1.5"/>
+  <text x="30" y="34" font-size="14" font-weight="700" fill="#2d1920">Petal &amp; Parcel — High-Level System Architecture</text>
+  <text x="30" y="52" font-size="11" fill="#846871">Two isolated Next.js 15 apps sharing a protected catalog API</text>
+
+  <!-- Column 1: Actors -->
+  <rect x="28" y="88" width="160" height="122" rx="14" fill="#faedf0" stroke="#e4cad2" stroke-width="1.2"/>
+  <text x="108" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#731c37">PUBLIC USERS</text>
+  <rect x="44" y="124" width="128" height="66" rx="10" fill="#ffffff" stroke="#e4cad2"/>
+  <text x="108" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#2d1920">Shopper Browser</text>
+  <text x="108" y="170" text-anchor="middle" font-size="10" fill="#6a545c">Desktop &amp; Mobile</text>
+
+  <rect x="28" y="264" width="160" height="122" rx="14" fill="#f3effa" stroke="#dcd1ee" stroke-width="1.2"/>
+  <text x="108" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#5e2144">SITE OWNER</text>
+  <rect x="44" y="300" width="128" height="66" rx="10" fill="#ffffff" stroke="#dcd1ee"/>
+  <text x="108" y="328" text-anchor="middle" font-size="12" font-weight="600" fill="#2d1920">Admin Browser</text>
+  <text x="108" y="346" text-anchor="middle" font-size="10" fill="#6a545c">Private Access Only</text>
+
+  <!-- Column 2: Storefront App -->
+  <rect x="242" y="72" width="465" height="172" rx="16" fill="#ffffff" stroke="#e0c7cf" stroke-width="1.5"/>
+  <text x="262" y="96" font-size="11.5" font-weight="700" fill="#731c37">STOREFRONT APP (Next.js 15 · Port 3000 · Public)</text>
+
+  <rect x="262" y="110" width="132" height="58" rx="10" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="328" y="135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">Pages</text>
+  <text x="328" y="152" text-anchor="middle" font-size="9.5" fill="#6a545c">/ · /contact · /gifts/[slug]</text>
+
+  <rect x="408" y="110" width="132" height="58" rx="10" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="474" y="135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">Contexts &amp; UI</text>
+  <text x="474" y="152" text-anchor="middle" font-size="9.5" fill="#6a545c">Occasion · Catalog · Motion</text>
+
+  <rect x="554" y="110" width="135" height="58" rx="10" fill="#f9e6d8" stroke="#ebd1be"/>
+  <text x="621" y="134" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">/api/catalog</text>
+  <text x="621" y="151" text-anchor="middle" font-size="9" fill="#6a545c">GET public / Write secret</text>
+
+  <rect x="262" y="182" width="188" height="44" rx="9" fill="#f7f1ee" stroke="#e4d6cf"/>
+  <text x="356" y="202" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">src/content/*.config.ts</text>
+  <text x="356" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Single Source of Truth</text>
+
+  <rect x="466" y="182" width="223" height="44" rx="9" fill="#f7f1ee" stroke="#e4d6cf"/>
+  <text x="577" y="202" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">catalog-server.ts ↔ catalog.seed.json</text>
+  <text x="577" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Swap adapter for Redis / Supabase on Vercel</text>
+
+  <!-- Column 2 Bottom: Standalone Admin App -->
+  <rect x="242" y="264" width="465" height="128" rx="16" fill="#ffffff" stroke="#d5c6eb" stroke-width="1.5"/>
+  <text x="262" y="288" font-size="11.5" font-weight="700" fill="#5e2144">STANDALONE ADMIN APP (admin-app · Port 3001 · Private)</text>
+
+  <rect x="262" y="304" width="132" height="66" rx="10" fill="#f3effa" stroke="#dcd1ee"/>
+  <text x="328" y="332" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">AdminPortal UI</text>
+  <text x="328" y="349" text-anchor="middle" font-size="9.5" fill="#6a545c">CRUD + Photo Upload</text>
+
+  <rect x="408" y="304" width="132" height="66" rx="10" fill="#f3effa" stroke="#dcd1ee"/>
+  <text x="474" y="332" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">/api/auth/*</text>
+  <text x="474" y="349" text-anchor="middle" font-size="9.5" fill="#6a545c">HMAC HttpOnly Cookie</text>
+
+  <rect x="554" y="304" width="135" height="66" rx="10" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="621" y="332" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f6a43">/api/catalog Proxy</text>
+  <text x="621" y="349" text-anchor="middle" font-size="9" fill="#1f6a43">Adds x-admin-secret</text>
+
+  <!-- Column 3: External Channels & Media -->
+  <rect x="758" y="88" width="194" height="196" rx="16" fill="#fff4f7" stroke="#eedfe4" stroke-width="1.2"/>
+  <text x="855" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#731c37">EXTERNAL &amp; MEDIA</text>
+
+  <rect x="776" y="124" width="158" height="46" rx="10" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="855" y="145" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f6a43">WhatsApp Business</text>
+  <text x="855" y="160" text-anchor="middle" font-size="9" fill="#3a7c58">Pre-filled wa.me links</text>
+
+  <rect x="776" y="180" width="158" height="46" rx="10" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="855" y="201" text-anchor="middle" font-size="11.5" font-weight="600" fill="#731c37">Instagram DM</text>
+  <text x="855" y="216" text-anchor="middle" font-size="9" fill="#6a545c">Copy &amp; paste order note</text>
+
+  <rect x="776" y="236" width="158" height="36" rx="10" fill="#f7f1ee" stroke="#e4d6cf"/>
+  <text x="855" y="258" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2d1920">public/images/*.jpg</text>
+
+  <!-- Connectors -->
+  <line x1="172" y1="145" x2="260" y2="145" stroke="#731c37" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="394" y1="139" x2="406" y2="139" stroke="#9a6e7c" stroke-width="1.4" marker-end="url(#arr-soft)"/>
+  <line x1="540" y1="139" x2="552" y2="139" stroke="#9a6e7c" stroke-width="1.4" marker-end="url(#arr-soft)"/>
+  <line x1="621" y1="168" x2="621" y2="180" stroke="#9a6e7c" stroke-width="1.4" marker-end="url(#arr-soft)"/>
+  <line x1="474" y1="168" x2="390" y2="180" stroke="#9a6e7c" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-soft)"/>
+
+  <!-- Admin internal connectors -->
+  <line x1="172" y1="333" x2="260" y2="333" stroke="#5e2144" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="394" y1="337" x2="406" y2="337" stroke="#9a6e7c" stroke-width="1.4" marker-end="url(#arr-soft)"/>
+  <line x1="540" y1="337" x2="552" y2="337" stroke="#9a6e7c" stroke-width="1.4" marker-end="url(#arr-soft)"/>
+
+  <!-- Proxy up to Storefront API (server-to-server) -->
+  <path d="M689 337 L726 337 L726 142 L691 142" fill="none" stroke="#1f6a43" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="698" y="236" width="54" height="32" rx="6" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="725" y="250" text-anchor="middle" font-size="8" font-weight="700" fill="#1f6a43">HTTPS</text>
+  <text x="725" y="261" text-anchor="middle" font-size="7.5" fill="#1f6a43">Secret</text>
+
+  <!-- Storefront to WhatsApp / IG -->
+  <path d="M689 124 L742 124 L742 147 L774 147" fill="none" stroke="#731c37" stroke-width="1.4" marker-end="url(#arr)"/>
+  <path d="M742 147 L742 203 L774 203" fill="none" stroke="#731c37" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Legend -->
+  <text x="30" y="414" font-size="10" fill="#846871">Note: Shoppers never see /admin (returns 404). Draft gifts are filtered server-side and only returned to authenticated admin proxy requests.</text>
+</svg>

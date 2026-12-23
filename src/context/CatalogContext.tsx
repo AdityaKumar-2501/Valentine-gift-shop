@@ -11,27 +11,12 @@ import {
 } from 'react';
 import seedCatalog from '@/content/catalog.seed.json';
 import {
-  readStoredGifts,
   readStoredNote,
   readStoredParcel,
-  writeStoredGifts,
   writeStoredNote,
   writeStoredParcel,
 } from '@/lib/storage';
-import { slugify } from '@/lib/format';
-import type { GiftItem, GiftStatus, ParcelSelection } from '@/types/catalog';
-
-interface GiftInput {
-  name: string;
-  price: number;
-  categoryId: string;
-  shortDescription: string;
-  description: string;
-  details: string[];
-  image: string;
-  status: GiftStatus;
-  featured?: boolean;
-}
+import type { GiftItem, ParcelSelection } from '@/types/catalog';
 
 interface ToastState {
   id: number;
@@ -51,11 +36,6 @@ interface CatalogContextValue {
   showToast: (message: string) => void;
   dismissToast: () => void;
   getGiftByIdOrSlug: (idOrSlug: string) => GiftItem | undefined;
-  addGift: (input: GiftInput) => GiftItem;
-  updateGift: (id: string, input: Partial<GiftInput>) => void;
-  deleteGift: (id: string) => void;
-  toggleGiftStatus: (id: string) => void;
-  resetCatalogToSeed: () => void;
   addToParcel: (giftId: string) => void;
   removeFromParcel: (giftId: string) => void;
   updateParcelQuantity: (giftId: string, delta: number) => void;
@@ -66,7 +46,9 @@ interface CatalogContextValue {
 
 const CatalogContext = createContext<CatalogContextValue | null>(null);
 
-const initialSeed = seedCatalog as GiftItem[];
+const initialSeed = (seedCatalog as GiftItem[]).filter(
+  (gift) => gift.status === 'published',
+);
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [gifts, setGifts] = useState<GiftItem[]>(initialSeed);
@@ -77,19 +59,22 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
-    const storedGifts = readStoredGifts();
-    if (storedGifts && storedGifts.length > 0) {
-      setGifts(storedGifts);
-    }
     setParcel(readStoredParcel());
     setParcelNoteState(readStoredNote());
     setHydrated(true);
-  }, []);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    writeStoredGifts(gifts);
-  }, [gifts, hydrated]);
+    // Fetch live published gifts edited via the standalone admin app
+    fetch('/api/catalog', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { gifts?: GiftItem[] } | null) => {
+        if (data?.gifts && Array.isArray(data.gifts)) {
+          setGifts(data.gifts);
+        }
+      })
+      .catch(() => {
+        // Fallback smoothly to bundled catalog.seed.json
+      });
+  }, []);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -102,8 +87,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   }, [parcelNote, hydrated]);
 
   const showToast = useCallback((message: string) => {
-    const id = Date.now();
-    setToast({ id, message });
+    setToast({ id: Date.now(), message });
   }, []);
 
   const dismissToast = useCallback(() => {
@@ -125,96 +109,15 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
   const getGiftByIdOrSlug = useCallback(
     (idOrSlug: string) =>
-      gifts.find((gift) => gift.id === idOrSlug || gift.slug === idOrSlug),
-    [gifts],
+      publishedGifts.find(
+        (gift) => gift.id === idOrSlug || gift.slug === idOrSlug,
+      ),
+    [publishedGifts],
   );
-
-  const addGift = useCallback(
-    (input: GiftInput): GiftItem => {
-      const id = `gift-${Date.now().toString(36)}`;
-      const baseSlug = slugify(input.name) || id;
-      const newGift: GiftItem = {
-        id,
-        slug: `${baseSlug}-${Date.now().toString(36).slice(-3)}`,
-        name: input.name.trim(),
-        price: Number(input.price),
-        categoryId: input.categoryId,
-        shortDescription:
-          input.shortDescription.trim() || input.description.trim().slice(0, 72),
-        description: input.description.trim(),
-        details: input.details.filter(Boolean),
-        image: input.image || '/images/hero-parcel.jpg',
-        status: input.status,
-        featured: input.featured ?? false,
-      };
-      setGifts((prev) => [newGift, ...prev]);
-      showToast(`Added “${newGift.name}” to the catalog`);
-      return newGift;
-    },
-    [showToast],
-  );
-
-  const updateGift = useCallback(
-    (id: string, input: Partial<GiftInput>) => {
-      setGifts((prev) =>
-        prev.map((gift) => {
-          if (gift.id !== id) return gift;
-          const nextName = input.name?.trim() ?? gift.name;
-          const nextDesc = input.description?.trim() ?? gift.description;
-          return {
-            ...gift,
-            ...input,
-            name: nextName,
-            description: nextDesc,
-            shortDescription:
-              input.shortDescription !== undefined
-                ? input.shortDescription.trim() || nextDesc.slice(0, 72)
-                : gift.shortDescription,
-            price: input.price !== undefined ? Number(input.price) : gift.price,
-          };
-        }),
-      );
-      showToast('Gift changes saved');
-    },
-    [showToast],
-  );
-
-  const deleteGift = useCallback(
-    (id: string) => {
-      setGifts((prev) => prev.filter((gift) => gift.id !== id));
-      setParcel((prev) => prev.filter((item) => item.giftId !== id));
-      showToast('Gift removed from catalog');
-    },
-    [showToast],
-  );
-
-  const toggleGiftStatus = useCallback(
-    (id: string) => {
-      let nextStatus: GiftStatus = 'published';
-      setGifts((prev) =>
-        prev.map((gift) => {
-          if (gift.id !== id) return gift;
-          nextStatus = gift.status === 'published' ? 'draft' : 'published';
-          return { ...gift, status: nextStatus };
-        }),
-      );
-      showToast(
-        nextStatus === 'published'
-          ? 'Gift published to storefront'
-          : 'Gift moved to draft',
-      );
-    },
-    [showToast],
-  );
-
-  const resetCatalogToSeed = useCallback(() => {
-    setGifts(initialSeed);
-    showToast('Catalog restored to default collection');
-  }, [showToast]);
 
   const addToParcel = useCallback(
     (giftId: string) => {
-      const target = gifts.find((gift) => gift.id === giftId);
+      const target = publishedGifts.find((gift) => gift.id === giftId);
       setParcel((prev) => {
         const existing = prev.find((item) => item.giftId === giftId);
         if (existing) {
@@ -227,10 +130,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         return [...prev, { giftId, quantity: 1 }];
       });
       if (target) {
-        showToast(`Added “${target.name}” to your parcel`);
+        showToast(`Saved “${target.name}” to your parcel list`);
       }
     },
-    [gifts, showToast],
+    [publishedGifts, showToast],
   );
 
   const removeFromParcel = useCallback((giftId: string) => {
@@ -266,15 +169,15 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const parcelTotal = useMemo(
     () =>
       parcel.reduce((sum, item) => {
-        const gift = gifts.find((g) => g.id === item.giftId);
+        const gift = publishedGifts.find((g) => g.id === item.giftId);
         return sum + (gift ? gift.price * item.quantity : 0);
       }, 0),
-    [parcel, gifts],
+    [parcel, publishedGifts],
   );
 
   const value = useMemo<CatalogContextValue>(
     () => ({
-      gifts,
+      gifts: publishedGifts,
       publishedGifts,
       hydrated,
       parcel,
@@ -286,11 +189,6 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       showToast,
       dismissToast,
       getGiftByIdOrSlug,
-      addGift,
-      updateGift,
-      deleteGift,
-      toggleGiftStatus,
-      resetCatalogToSeed,
       addToParcel,
       removeFromParcel,
       updateParcelQuantity,
@@ -299,7 +197,6 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       setParcelOpen,
     }),
     [
-      gifts,
       publishedGifts,
       hydrated,
       parcel,
@@ -311,11 +208,6 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       showToast,
       dismissToast,
       getGiftByIdOrSlug,
-      addGift,
-      updateGift,
-      deleteGift,
-      toggleGiftStatus,
-      resetCatalogToSeed,
       addToParcel,
       removeFromParcel,
       updateParcelQuantity,

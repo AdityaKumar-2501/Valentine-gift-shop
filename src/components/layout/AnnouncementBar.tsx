@@ -1,6 +1,11 @@
+'use client';
+
+import { useOccasion } from '@/context/OccasionContext';
 import { siteConfig } from '@/content/site.config';
 
 export function AnnouncementBar() {
+  const { preset } = useOccasion();
+
   if (!siteConfig.announcement.enabled) return null;
 
   return (
@@ -9,11 +14,11 @@ export function AnnouncementBar() {
         <span aria-hidden="true" className="text-[9px]">
           ✦
         </span>
-        <span>{siteConfig.announcement.primary}</span>
+        <span>{preset.announcementPrimary}</span>
         <span aria-hidden="true" className="text-[var(--accent)]/45">
           /
         </span>
-        <span>{siteConfig.announcement.secondary}</span>
+        <span>{preset.announcementSecondary}</span>
       </p>
     </div>
   );

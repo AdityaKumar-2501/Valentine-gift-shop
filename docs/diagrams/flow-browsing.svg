@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 265" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#731c37"/>
+    </marker>
+  </defs>
+  <rect width="920" height="265" rx="18" fill="#fffaf7" stroke="#eedfe4" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="13.5" font-weight="700" fill="#2d1920">Storefront Browsing, Occasion Toggle &amp; Filtering Flow</text>
+
+  <!-- Nodes -->
+  <rect x="28" y="96" width="130" height="68" rx="12" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="93" y="124" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">Visitor opens /</text>
+  <text x="93" y="142" text-anchor="middle" font-size="9.5" fill="#6a545c">SSR Seed Render</text>
+
+  <rect x="190" y="96" width="150" height="68" rx="12" fill="#ffffff" stroke="#e0c7cf"/>
+  <text x="265" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d1920">GET /api/catalog</text>
+  <text x="265" y="140" text-anchor="middle" font-size="9.5" fill="#6a545c">Published gifts only</text>
+
+  <polygon points="445,80 532,130 445,180 358,130" fill="#f9e6d8" stroke="#e8c8b0" stroke-width="1.4"/>
+  <text x="445" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#731c37">Occasion</text>
+  <text x="445" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#731c37">Toggle</text>
+
+  <!-- Branch top: Valentine Week -->
+  <rect x="572" y="54" width="166" height="62" rx="12" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="655" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#731c37">Valentine Week</text>
+  <text x="655" y="96" text-anchor="middle" font-size="9.3" fill="#6a545c">8-day strip (Feb 7–14)</text>
+
+  <!-- Branch bottom: 14 Feb -->
+  <rect x="572" y="146" width="166" height="62" rx="12" fill="#f3effa" stroke="#dcd1ee"/>
+  <text x="655" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#5e2144">14 Feb Mode</text>
+  <text x="655" y="188" text-anchor="middle" font-size="9.3" fill="#6a545c">Single-day framing</text>
+
+  <!-- Final grid -->
+  <rect x="768" y="96" width="126" height="68" rx="12" fill="#731c37"/>
+  <text x="831" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fffaf7">GiftCard Grid</text>
+  <text x="831" y="142" text-anchor="middle" font-size="9.5" fill="#f6d5df">Animated reflow</text>
+
+  <!-- Arrows -->
+  <line x1="158" y1="130" x2="188" y2="130" stroke="#731c37" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="340" y1="130" x2="356" y2="130" stroke="#731c37" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M510 116 L544 116 L544 85 L570 85" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M510 144 L544 144 L544 177 L570 177" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M738 85 L754 85 L754 118 L766 118" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M738 177 L754 177 L754 142 L766 142" fill="none" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text x="28" y="242" font-size="10" fill="#846871">Switching modes updates 5 surfaces instantly: Announcement Bar · Hero Eyebrow · Marquee Highlight · Catalog Header · Footer Countdown.</text>
+</svg>

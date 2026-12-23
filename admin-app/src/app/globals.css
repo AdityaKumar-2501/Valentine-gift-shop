@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fffaf7;
+  --surface: #ffffff;
+  --surface-blush: #faedf0;
+  --ink: #2d1920;
+  --ink-soft: #6a545c;
+  --ink-muted: #947e86;
+  --accent: #731c37;
+  --accent-hover: #591329;
+  --accent-soft: #f2dae1;
+  --border: #eedfe4;
+  --border-strong: #e0c7cf;
+  --success-bg: #e8f5ee;
+  --success-ink: #1f6a43;
+  --draft-bg: #f9f0e2;
+  --draft-ink: #875818;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-promo {
+  font-family: var(--font-promo), var(--font-tag), cursive;
+}
+
+.font-tag {
+  font-family: var(--font-tag), system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}

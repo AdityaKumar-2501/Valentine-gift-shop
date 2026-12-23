@@ -56,7 +56,7 @@ export const sectionsConfig: SectionsConfig = {
     allLabel: 'All gifts',
     cardCta: 'View gift',
     emptyTitle: 'Nothing in this edit yet',
-    emptySubtitle: 'Try exploring another category or add a new gift in the admin workspace.',
+    emptySubtitle: 'Try exploring another category to discover more gifts.',
     detailBackLabel: 'Back to gifts',
     detailAddLabel: 'Add to parcel',
     detailAddedLabel: 'In your parcel',

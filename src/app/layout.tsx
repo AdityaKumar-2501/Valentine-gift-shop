@@ -1,22 +1,40 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Fraunces } from 'next/font/google';
+import {
+  DynaPuff,
+  Fredoka,
+  Pacifico,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import { Providers } from '@/components/Providers';
 import { siteConfig } from '@/content/site.config';
 import { themeConfig } from '@/content/theme.config';
 import './globals.css';
 
-const fraunces = Fraunces({
+const dynaPuff = DynaPuff({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-promo',
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const fredoka = Fredoka({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-tag',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-body',
+  display: 'swap',
+});
+
+const pacifico = Pacifico({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-script',
   display: 'swap',
 });
 
@@ -58,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.locale.language}
-      className={`${fraunces.variable} ${dmSans.variable}`}
+      className={`${dynaPuff.variable} ${fredoka.variable} ${plusJakartaSans.variable} ${pacifico.variable}`}
       style={themeStyle}
     >
       <body className="antialiased">

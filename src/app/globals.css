@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-display), Georgia, serif;
+  --font-serif: var(--font-promo), var(--font-tag), cursive;
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-promo), var(--font-tag), cursive;
+  --font-promo: var(--font-promo), cursive;
+  --font-tag: var(--font-tag), system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
   --color-background: var(--bg);
   --color-surface: var(--surface);
   --color-blush: var(--surface-blush);
@@ -58,10 +62,24 @@ body {
 
 h1,
 h2,
+.font-display,
+.font-promo {
+  font-family: var(--font-promo), var(--font-tag), cursive;
+}
+
+.font-tag {
+  font-family: var(--font-tag), system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+  font-style: normal;
+  font-weight: 400;
+}
+
 h3,
-h4,
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
+h4 {
+  font-family: var(--font-tag), var(--font-body), system-ui, sans-serif;
 }
 
 ::selection {
@@ -91,27 +109,34 @@ h4,
 
 @keyframes petal-drift {
   0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    transform: translate3d(0, -12vh, 0) rotate(0deg) rotateX(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: var(--petal-opacity, 0.35);
+  8% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  25% {
+    transform: translate3d(calc(var(--petal-sway, 48px) * 0.8), 22vh, 0) rotate(68deg) rotateX(42deg);
   }
   50% {
-    transform: translate3d(var(--petal-sway, 42px), 46vh, 0) rotate(130deg);
+    transform: translate3d(calc(var(--petal-sway, 48px) * -0.55), 52vh, 0) rotate(148deg) rotateX(-34deg);
   }
-  88% {
-    opacity: var(--petal-opacity, 0.35);
+  75% {
+    transform: translate3d(calc(var(--petal-sway, 48px) * 0.7), 82vh, 0) rotate(228deg) rotateX(38deg);
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.72);
   }
   100% {
-    transform: translate3d(calc(var(--petal-sway, 42px) * -0.6), 108vh, 0) rotate(260deg);
+    transform: translate3d(calc(var(--petal-sway, 48px) * -0.35), 112vh, 0) rotate(310deg) rotateX(0deg);
     opacity: 0;
   }
 }
 
 .animate-petal {
-  animation: petal-drift var(--petal-duration, 18s) ease-in-out var(--petal-delay, 0s) infinite;
+  animation: petal-drift var(--petal-duration, 28s) ease-in-out var(--petal-delay, 0s) infinite;
   will-change: transform, opacity;
+  transform-style: preserve-3d;
 }
 
 @media (prefers-reduced-motion: reduce) {

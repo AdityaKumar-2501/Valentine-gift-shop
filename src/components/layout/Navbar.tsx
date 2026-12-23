@@ -36,12 +36,12 @@ export function Navbar() {
           <BrandMark />
         </Link>
 
-        <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3" aria-label="Primary">
+        <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2.5" aria-label="Primary">
           <Link
-            href="/admin"
-            className="hidden rounded-full px-3.5 py-2 text-xs font-medium tracking-[0.02em] text-[var(--ink-soft)] transition hover:bg-[var(--surface-blush)]/70 hover:text-[var(--accent)] sm:inline-flex"
+            href="/contact"
+            className="hidden rounded-full px-3 py-2 text-xs font-medium tracking-[0.02em] text-[var(--ink-soft)] transition hover:bg-[var(--surface-blush)]/70 hover:text-[var(--accent)] md:inline-flex"
           >
-            {siteConfig.navigation.adminLinkLabel}
+            {siteConfig.navigation.contactLabel}
           </Link>
 
           <button

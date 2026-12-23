@@ -26,7 +26,23 @@ export interface SiteConfig {
     storefrontHref: string;
     adminLinkLabel: string;
     parcelLabel: string;
+    contactLabel: string;
     backToStorefront: string;
+  };
+  contact: {
+    whatsappNumber: string;
+    whatsappDisplay: string;
+    instagramHandle: string;
+    instagramUrl: string;
+    email: string;
+    hours: string;
+    locationLabel: string;
+    comingSoonBannerTitle: string;
+    comingSoonBannerBody: string;
+    whatsappCardTitle: string;
+    whatsappCardBody: string;
+    instagramCardTitle: string;
+    instagramCardBody: string;
   };
   event: {
     dateLabel: string;
@@ -63,6 +79,8 @@ export interface SiteConfig {
     headingLine1: string;
     headingLine2: string;
     description: string;
+    madeWithPrefix: string;
+    companyName: string;
     copyright: string;
   };
 }
@@ -112,3 +130,61 @@ export interface SectionsConfig {
     detailAddedLabel: string;
   };
 }
+
+export type OccasionMode = 'valentine-week' | 'feb-14';
+
+export interface OccasionPreset {
+  id: OccasionMode;
+  toggleLabel: string;
+  announcementPrimary: string;
+  announcementSecondary: string;
+  heroEyebrow: string;
+  catalogEyebrow: string;
+  catalogSubtitle: string;
+  marqueeHighlight: string;
+  footerEyebrow: string;
+  dateLabel: string;
+  targetIsoDate: string;
+}
+
+export interface WeekDayItem {
+  id: string;
+  label: string;
+  date: string;
+  tagline: string;
+  suggestedCategoryId: string;
+}
+
+export interface SocialStat {
+  id: string;
+  value: number;
+  suffix: string;
+  decimals?: number;
+  label: string;
+  sublabel: string;
+}
+
+export interface ReviewItem {
+  id: string;
+  giftId: string;
+  author: string;
+  location: string;
+  initials: string;
+  avatarBg: string;
+  rating: number;
+  dateLabel: string;
+  occasionTag: string;
+  giftName: string;
+  quote: string;
+}
+
+export interface SocialConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  liveVisitorsLabel: string;
+  liveVisitorsCount: number;
+  stats: SocialStat[];
+  reviews: ReviewItem[];
+}
+

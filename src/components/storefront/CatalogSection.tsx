@@ -3,10 +3,13 @@
 import { useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GiftCard } from '@/components/storefront/GiftCard';
+import { OccasionToggle } from '@/components/ui/OccasionToggle';
+import { useOccasion } from '@/context/OccasionContext';
 import { categoriesConfig } from '@/content/categories.config';
+import { valentineWeekDays } from '@/content/occasions.config';
 import { sectionsConfig } from '@/content/sections.config';
 import { cn } from '@/lib/format';
-import { TACTILE_SPRING } from '@/lib/motion';
+import { SILK_EASE, TACTILE_SPRING } from '@/lib/motion';
 import type { GiftItem } from '@/types/catalog';
 
 interface CatalogSectionProps {
@@ -23,6 +26,7 @@ export function CatalogSection({
   onOpenGift,
 }: CatalogSectionProps) {
   const { catalog } = sectionsConfig;
+  const { mode, preset, activeWeekDay, setActiveWeekDay } = useOccasion();
 
   const filteredGifts = useMemo(() => {
     if (activeCategory === 'all') return gifts;
@@ -50,26 +54,74 @@ export function CatalogSection({
   return (
     <section
       id="gifts"
-      className="relative z-10 mx-auto max-w-[1260px] scroll-mt-20 px-4 pt-10 pb-12 sm:scroll-mt-24 sm:px-8 sm:pt-14 sm:pb-20"
+      className="relative z-10 mx-auto max-w-[1260px] scroll-mt-20 px-4 pt-10 pb-12 sm:scroll-mt-24 sm:px-8 sm:pt-14 sm:pb-16"
     >
-      {/* Header row matching reference design */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      {/* Header row with reactive occasion toggle */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
-            {catalog.eyebrow}
+            {preset.catalogEyebrow}
           </p>
-          <h2 className="mt-2 font-display text-[clamp(2.25rem,4vw,3rem)] leading-[1.06] tracking-[-0.02em] text-[var(--ink)]">
+          <h2 className="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
             {catalog.title}
           </h2>
+          <p className="mt-2 text-sm text-[var(--ink-soft)]">
+            {mode === 'valentine-week' && activeWeekDay
+              ? `${activeWeekDay.label} (${activeWeekDay.date}) — ${activeWeekDay.tagline}`
+              : preset.catalogSubtitle}
+          </p>
         </div>
-        <p className="text-sm text-[var(--ink-soft)] sm:pb-1">{catalog.subtitle}</p>
+
+        <OccasionToggle
+          layoutGroupId="catalog-occasion-pill"
+          className="self-start sm:self-end"
+        />
       </div>
+
+      {/* Valentine Week day strip — appears seamlessly when Valentine Week mode is active */}
+      <AnimatePresence initial={false}>
+        {mode === 'valentine-week' && (
+          <motion.div
+            key="week-strip"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.36, ease: SILK_EASE }}
+            className="overflow-hidden"
+          >
+            <div className="mt-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {valentineWeekDays.map((day) => {
+                const selected = activeWeekDay?.id === day.id;
+                return (
+                  <button
+                    key={day.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveWeekDay(day);
+                      onCategoryChange(day.suggestedCategoryId);
+                    }}
+                    className={cn(
+                      'font-tag inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200',
+                      selected
+                        ? 'border-[var(--accent)] bg-[var(--surface-blush)] text-[var(--accent)] shadow-[0_4px_14px_rgba(115,28,55,0.08)]'
+                        : 'border-[var(--border)] bg-white text-[var(--ink-soft)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]',
+                    )}
+                  >
+                    <span className="font-semibold">{day.label}</span>
+                    <span className="text-[10.5px] opacity-65">{day.date}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Category filter pills with shared animated layout indicator */}
       <div
         role="tablist"
         aria-label="Filter gifts by category"
-        className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-2.5"
+        className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-2.5"
       >
         {filterTabs.map((tab) => {
           const isActive = activeCategory === tab.id;
@@ -86,10 +138,8 @@ export function CatalogSection({
                   : undefined
               }
               className={cn(
-                'relative inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
-                isActive
-                  ? 'text-white'
-                  : 'hover:brightness-[0.97]',
+                'font-tag relative inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
+                isActive ? 'text-white' : 'hover:brightness-[0.97]',
               )}
             >
               {isActive && (

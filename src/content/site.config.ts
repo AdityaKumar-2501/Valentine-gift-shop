@@ -4,8 +4,9 @@ import type { SiteConfig } from '@/types/site';
  * SINGLE SOURCE OF TRUTH — SITE & BRAND CONFIGURATION
  *
  * Edit this file (along with categories.config.ts, sections.config.ts,
- * theme.config.ts, and catalog.seed.json) to turn this entire storefront
- * into a new brand, holiday, or product line without touching UI code.
+ * occasions.config.ts, social.config.ts, theme.config.ts, and catalog.seed.json)
+ * to turn this entire storefront into a new brand, holiday, or product line
+ * without touching UI code.
  */
 export const siteConfig: SiteConfig = {
   brand: {
@@ -16,9 +17,9 @@ export const siteConfig: SiteConfig = {
     defaultAdminEmail: 'admin@petalandparcel.com',
   },
   seo: {
-    title: 'Petal & Parcel — The Valentine Edit',
+    title: 'Petal & Parcel — The Valentine Week Edit',
     description:
-      'Flowers, sweet treats, and keepsakes for the people who make your heart do that thing.',
+      'Flowers, sweet treats, and keepsakes to browse online and order directly via WhatsApp Business or Instagram.',
     ogTitle: 'Petal & Parcel · Little gifts. Big feelings.',
   },
   locale: {
@@ -28,39 +29,59 @@ export const siteConfig: SiteConfig = {
   },
   announcement: {
     enabled: true,
-    primary: 'THE VALENTINE EDIT',
-    secondary: 'GIFTS FOR YOUR FAVORITE PEOPLE',
+    primary: 'THE VALENTINE WEEK',
+    secondary: 'ORDER VIA WHATSAPP OR INSTAGRAM · CHECKOUT COMING SOON',
   },
   navigation: {
     storefrontCta: 'Browse gifts',
-    storefrontHref: '#gifts',
+    storefrontHref: '/#gifts',
     adminLinkLabel: 'Admin',
-    parcelLabel: 'Your parcel',
+    parcelLabel: 'Saved parcel',
+    contactLabel: 'Contact us',
     backToStorefront: 'View storefront',
   },
+  contact: {
+    whatsappNumber: '919876543210',
+    whatsappDisplay: '+91 98765 43210',
+    instagramHandle: '@petalandparcel',
+    instagramUrl: 'https://instagram.com/petalandparcel',
+    email: 'hello@petalandparcel.com',
+    hours: 'Daily, 10:00 AM – 8:00 PM IST',
+    locationLabel: 'Mumbai & Pan-India Parcel Delivery',
+    comingSoonBannerTitle: 'Direct website purchasing is coming soon',
+    comingSoonBannerBody:
+      'Browse our full collection here, check order counts and customer notes, then place your order directly through our WhatsApp Business or Instagram account.',
+    whatsappCardTitle: 'Order on WhatsApp Business',
+    whatsappCardBody:
+      'Fastest way to confirm availability, customize your handwritten note, and lock your delivery date.',
+    instagramCardTitle: 'Message us on Instagram',
+    instagramCardBody:
+      'Explore unboxing reels, daily Valentine Week drops, and send us a DM to reserve any parcel.',
+  },
   event: {
-    dateLabel: '14 February',
-    targetIsoDate: '2027-02-14T00:00:00',
-    footerNote: 'Same-week gift wrapping available on all curated parcels.',
+    dateLabel: '7–14 February',
+    targetIsoDate: '2027-02-07T00:00:00',
+    footerNote: 'Same-week satin gift wrapping available on all curated parcels.',
   },
   parcel: {
     maxSuggestedItems: 3,
-    title: 'Your Valentine Parcel',
-    subtitle: 'Pair up to three favorites into one satin-wrapped keepsake box.',
-    emptyTitle: 'Your parcel is waiting',
+    title: 'Your Saved Parcel',
+    subtitle:
+      'Build your wishlist here, then send it straight to WhatsApp or Instagram to order.',
+    emptyTitle: 'Your parcel list is empty',
     emptyDescription:
-      'Select any gift from the collection to build a custom ribbon-tied parcel.',
+      'Save any gift from the catalog to send a single ready-made order message.',
     notePlaceholder: 'Add a short handwritten note (included free)…',
-    ctaLabel: 'Reserve this parcel',
-    confirmationTitle: 'Parcel thoughtfully wrapped',
+    ctaLabel: 'Order parcel on WhatsApp',
+    confirmationTitle: 'Order summary ready',
     confirmationMessage:
-      'Your selection and handwritten note are saved locally. Ready to gift or share.',
+      'Website checkout is coming soon. Send your saved list on WhatsApp Business or Instagram DM to confirm.',
   },
   admin: {
     loginEyebrow: 'PRIVATE WORKSPACE',
     loginTitle: 'Admin sign-in',
     loginSubtitle: 'Sign in to manage the Petal & Parcel gift catalog.',
-    loginQuoteEyebrow: 'THE VALENTINE EDIT',
+    loginQuoteEyebrow: 'THE VALENTINE WEEK',
     loginQuote: 'Good gifts, thoughtfully chosen.',
     loginHint: 'Preview workspace: enter any email and password to continue.',
     dashboardEyebrow: 'SHOP MANAGEMENT',
@@ -72,11 +93,13 @@ export const siteConfig: SiteConfig = {
     heroImage: '/images/hero-parcel.jpg',
   },
   footer: {
-    eyebrow: 'MADE FOR FEBRUARY 14',
+    eyebrow: 'THE VALENTINE WEEK',
     headingLine1: 'Say it with something',
     headingLine2: 'they will keep.',
     description:
       'Every Petal & Parcel order arrives wrapped in crisp linen paper, finished with a hand-tied burgundy satin ribbon and your handwritten note.',
-    copyright: '© 2026 Petal & Parcel. Curated with care.',
+    madeWithPrefix: 'Made with',
+    companyName: 'Petal & Parcel Studio',
+    copyright: '© 2026 Petal & Parcel Studio. All rights reserved.',
   },
 };

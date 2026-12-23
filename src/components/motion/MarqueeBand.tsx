@@ -29,8 +29,8 @@ export function MarqueeBand({ items }: MarqueeBandProps) {
                 <span
                   className={
                     idx % 2 === 0
-                      ? 'font-display text-[1.18rem] font-normal tracking-[-0.01em] text-[#fffaf7] sm:text-[1.95rem]'
-                      : 'font-display text-[1.18rem] font-normal tracking-[-0.01em] text-[#f9dce6] italic sm:text-[1.95rem]'
+                      ? 'font-promo text-[1.15rem] font-semibold tracking-[0.005em] text-[#fffaf7] sm:text-[1.72rem]'
+                      : 'font-script text-[1.22rem] font-normal text-[#f9dce6] sm:text-[1.82rem]'
                   }
                 >
                   {item}

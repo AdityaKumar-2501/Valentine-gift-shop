@@ -1,10 +1,8 @@
-import type { GiftItem, ParcelSelection } from '@/types/catalog';
+import type { ParcelSelection } from '@/types/catalog';
 
 const STORAGE_KEYS = {
-  gifts: 'petal_parcel_catalog_v1',
   parcel: 'petal_parcel_bag_v1',
   note: 'petal_parcel_note_v1',
-  auth: 'petal_parcel_admin_session_v1',
 } as const;
 
 function safeRead<T>(key: string): T | null {
@@ -22,16 +20,8 @@ function safeWrite<T>(key: string, value: T): void {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Storage quota exceeded or unavailable; fail silently for preview.
+    // Storage quota exceeded or unavailable.
   }
-}
-
-export function readStoredGifts(): GiftItem[] | null {
-  return safeRead<GiftItem[]>(STORAGE_KEYS.gifts);
-}
-
-export function writeStoredGifts(gifts: GiftItem[]): void {
-  safeWrite(STORAGE_KEYS.gifts, gifts);
 }
 
 export function readStoredParcel(): ParcelSelection[] {
@@ -48,22 +38,4 @@ export function readStoredNote(): string {
 
 export function writeStoredNote(note: string): void {
   safeWrite(STORAGE_KEYS.note, note);
-}
-
-export interface AdminSession {
-  email: string;
-  signedInAt: string;
-}
-
-export function readAdminSession(): AdminSession | null {
-  return safeRead<AdminSession>(STORAGE_KEYS.auth);
-}
-
-export function writeAdminSession(session: AdminSession | null): void {
-  if (typeof window === 'undefined') return;
-  if (!session) {
-    window.localStorage.removeItem(STORAGE_KEYS.auth);
-    return;
-  }
-  safeWrite(STORAGE_KEYS.auth, session);
 }

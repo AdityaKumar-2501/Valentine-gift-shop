@@ -2,10 +2,22 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Instagram,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useCatalog } from '@/context/CatalogContext';
 import { siteConfig } from '@/content/site.config';
+import { buildParcelOrderMessage, buildWhatsAppUrl } from '@/lib/contact';
 import { formatPrice } from '@/lib/format';
 import { SILK_EASE } from '@/lib/motion';
 
@@ -21,10 +33,9 @@ export function ParcelDrawer() {
     updateParcelQuantity,
     removeFromParcel,
     setParcelNote,
-    clearParcel,
     showToast,
   } = useCatalog();
-  const [confirmed, setConfirmed] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const enrichedItems = parcel
     .map((selection) => {
@@ -36,14 +47,22 @@ export function ParcelDrawer() {
   const target = siteConfig.parcel.maxSuggestedItems;
   const fillPercent = Math.min(100, Math.round((parcelCount / target) * 100));
 
-  const handleClose = () => {
-    setParcelOpen(false);
-    window.setTimeout(() => setConfirmed(false), 300);
-  };
+  const orderMessage = buildParcelOrderMessage(
+    enrichedItems,
+    parcelTotal,
+    parcelNote,
+  );
+  const whatsAppHref = buildWhatsAppUrl(orderMessage);
 
-  const handleReserve = () => {
-    setConfirmed(true);
-    showToast(siteConfig.parcel.confirmationTitle);
+  const handleCopyForInstagram = async () => {
+    try {
+      await navigator.clipboard.writeText(orderMessage);
+      setCopied(true);
+      showToast('Order note copied — paste it in Instagram DM!');
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      showToast('Could not copy automatically — please use WhatsApp instead.');
+    }
   };
 
   return (
@@ -59,7 +78,7 @@ export function ParcelDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={handleClose}
+            onClick={() => setParcelOpen(false)}
             className="absolute inset-0 bg-[#2d1920]/38 backdrop-blur-[3px]"
           />
 
@@ -82,7 +101,7 @@ export function ParcelDrawer() {
               </div>
               <button
                 type="button"
-                onClick={handleClose}
+                onClick={() => setParcelOpen(false)}
                 aria-label="Close parcel drawer"
                 className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-blush)] text-[var(--accent)] transition hover:bg-[var(--accent-soft)]"
               >
@@ -91,7 +110,7 @@ export function ParcelDrawer() {
             </div>
 
             {/* Ribbon fill meter */}
-            {!confirmed && enrichedItems.length > 0 && (
+            {enrichedItems.length > 0 && (
               <div className="border-b border-[var(--border)] bg-[var(--surface-blush)]/45 px-6 py-3.5">
                 <div className="flex items-center justify-between text-xs font-medium text-[var(--accent)]">
                   <span>
@@ -114,41 +133,7 @@ export function ParcelDrawer() {
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
-              {confirmed ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="flex h-full flex-col items-center justify-center py-10 text-center"
-                >
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_14px_30px_rgba(115,28,55,0.28)]">
-                    <Check className="h-8 w-8" />
-                  </span>
-                  <h3 className="mt-6 font-display text-3xl text-[var(--ink)]">
-                    {siteConfig.parcel.confirmationTitle}
-                  </h3>
-                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--ink-soft)]">
-                    {siteConfig.parcel.confirmationMessage}
-                  </p>
-                  <p className="mt-5 rounded-full bg-[var(--surface-blush)] px-4 py-1.5 text-sm font-semibold text-[var(--accent)]">
-                    Total {formatPrice(parcelTotal)}
-                  </p>
-                  <div className="mt-8 flex gap-3">
-                    <Button
-                      variant="outline"
-                      onClick={() => {
-                        clearParcel();
-                        setConfirmed(false);
-                        handleClose();
-                      }}
-                    >
-                      Start a new parcel
-                    </Button>
-                    <Button variant="primary" onClick={handleClose}>
-                      Keep browsing
-                    </Button>
-                  </div>
-                </motion.div>
-              ) : enrichedItems.length === 0 ? (
+              {enrichedItems.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface-blush)] text-[var(--accent)]">
                     <ShoppingBag className="h-6 w-6" />
@@ -159,7 +144,11 @@ export function ParcelDrawer() {
                   <p className="mt-2 max-w-[26ch] text-sm leading-relaxed text-[var(--ink-soft)]">
                     {siteConfig.parcel.emptyDescription}
                   </p>
-                  <Button variant="soft" className="mt-6" onClick={handleClose}>
+                  <Button
+                    variant="soft"
+                    className="mt-6"
+                    onClick={() => setParcelOpen(false)}
+                  >
                     Explore gifts
                   </Button>
                 </div>
@@ -182,7 +171,7 @@ export function ParcelDrawer() {
                         />
                         <div className="flex min-w-0 flex-1 flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="truncate font-display text-base text-[var(--ink)]">
+                            <p className="font-sans truncate text-sm font-bold text-[var(--ink)]">
                               {gift.name}
                             </p>
                             <button
@@ -226,12 +215,12 @@ export function ParcelDrawer() {
                   </AnimatePresence>
 
                   {/* Handwritten love note card */}
-                  <div className="pt-3">
+                  <div className="pt-2">
                     <label
                       htmlFor="parcel-note"
-                      className="block text-xs font-semibold tracking-[0.12em] text-[var(--accent)] uppercase"
+                      className="font-script block text-lg text-[var(--accent)]"
                     >
-                      Handwritten note
+                      Send a love note
                     </label>
                     <textarea
                       id="parcel-note"
@@ -246,28 +235,62 @@ export function ParcelDrawer() {
               )}
             </div>
 
-            {/* Footer */}
-            {!confirmed && enrichedItems.length > 0 && (
+            {/* Footer — direct WhatsApp Business & Instagram DM ordering */}
+            {enrichedItems.length > 0 && (
               <div className="border-t border-[var(--border)] bg-white px-6 py-5">
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm text-[var(--ink-soft)]">
-                    Parcel subtotal
+                    Estimated total
                   </span>
-                  <span className="font-display text-2xl text-[var(--ink)] tabular-nums">
+                  <span className="font-sans text-xl font-bold text-[var(--ink)] tabular-nums">
                     {formatPrice(parcelTotal)}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                  Complimentary linen wrap, satin ribbon & note card included.
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+                  Online checkout is coming soon. Send this list directly to our
+                  WhatsApp Business or Instagram DM to confirm your order.
                 </p>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={handleReserve}
-                  className="mt-4 w-full"
+
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-medium text-white shadow-[0_8px_22px_rgba(115,28,55,0.2)] transition hover:bg-[var(--accent-hover)]"
                 >
-                  {siteConfig.parcel.ctaLabel}
-                </Button>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{siteConfig.parcel.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyForInstagram}
+                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--accent)] transition hover:bg-[var(--surface-blush)]/60"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy for DM</span>
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={siteConfig.contact.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-blush)]/55 px-3 text-xs font-medium text-[var(--accent)] transition hover:bg-[var(--accent-soft)]"
+                  >
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>Open Instagram</span>
+                  </a>
+                </div>
               </div>
             )}
           </motion.aside>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#731c37"/>
+    </marker>
+  </defs>
+  <rect width="920" height="230" rx="18" fill="#fffaf7" stroke="#eedfe4" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="13.5" font-weight="700" fill="#2d1920">Responsive Unwrap Showcase Flow (Desktop vs Mobile)</text>
+
+  <!-- Desktop row -->
+  <rect x="28" y="58" width="128" height="58" rx="10" fill="#731c37"/>
+  <text x="92" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#fffaf7">Desktop</text>
+  <text x="92" y="99" text-anchor="middle" font-size="9.5" fill="#f6d5df">≥ 1024px (lg:)</text>
+
+  <rect x="182" y="58" width="166" height="58" rx="10" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="265" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">Sticky Stage (175vh)</text>
+  <text x="265" y="99" text-anchor="middle" font-size="9.5" fill="#6a545c">rAF scroll calculation</text>
+
+  <rect x="374" y="58" width="194" height="58" rx="10" fill="#ffffff" stroke="#e0c7cf"/>
+  <text x="471" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">CSS Vars Updated</text>
+  <text x="471" y="99" text-anchor="middle" font-size="9" fill="#6a545c">--unwrap-op: 0 → 1 at 3/4 scroll</text>
+
+  <rect x="594" y="58" width="298" height="58" rx="10" fill="#e8f5ee" stroke="#c3e4d1"/>
+  <text x="743" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#1f6a43">4-Column Grid Settled (Locked at 1)</text>
+  <text x="743" y="99" text-anchor="middle" font-size="9.5" fill="#3a7c58">Pure CSS hover lift · Click opens RibbonCurtain modal</text>
+
+  <!-- Mobile row -->
+  <rect x="28" y="138" width="128" height="58" rx="10" fill="#5e2144"/>
+  <text x="92" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fffaf7">Mobile / Tablet</text>
+  <text x="92" y="179" text-anchor="middle" font-size="9.5" fill="#e9dcf8">&lt; 1024px</text>
+
+  <rect x="182" y="138" width="166" height="58" rx="10" fill="#f3effa" stroke="#dcd1ee"/>
+  <text x="265" y="163" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">“Tap to unwrap” Box</text>
+  <text x="265" y="179" text-anchor="middle" font-size="9.5" fill="#6a545c">Gentle breathing lid</text>
+
+  <rect x="374" y="138" width="194" height="58" rx="10" fill="#ffffff" stroke="#dcd1ee"/>
+  <text x="471" y="163" text-anchor="middle" font-size="11" font-weight="600" fill="#2d1920">User Taps Open</text>
+  <text x="471" y="179" text-anchor="middle" font-size="9.5" fill="#6a545c">AnimatePresence lid tilt</text>
+
+  <rect x="594" y="138" width="298" height="58" rx="10" fill="#faedf0" stroke="#e4cad2"/>
+  <text x="743" y="163" text-anchor="middle" font-size="11" font-weight="600" fill="#731c37">2×2 Gift Grid Cascades Up</text>
+  <text x="743" y="179" text-anchor="middle" font-size="9.5" fill="#6a545c">Toggle “Close box” to replay anytime</text>
+
+  <!-- Arrows -->
+  <line x1="156" y1="87" x2="180" y2="87" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="348" y1="87" x2="372" y2="87" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="568" y1="87" x2="592" y2="87" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="156" y1="167" x2="180" y2="167" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="348" y1="167" x2="372" y2="167" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="568" y1="167" x2="592" y2="167" stroke="#731c37" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

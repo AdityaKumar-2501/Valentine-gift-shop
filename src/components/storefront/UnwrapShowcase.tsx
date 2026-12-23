@@ -147,7 +147,7 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
                     </div>
                     <div className="flex items-start justify-between gap-2 px-4 py-3.5">
                       <div className="min-w-0">
-                        <p className="font-display text-[15.5px] leading-[1.28] text-[var(--ink)]">
+                        <p className="font-sans text-[13.5px] leading-[1.32] font-bold text-[var(--ink)]">
                           {gift.name}
                         </p>
                         <p className="mt-1 text-xs font-semibold text-[var(--accent)] tabular-nums">
@@ -251,7 +251,7 @@ export function UnwrapShowcase({ gifts, onOpenGift }: UnwrapShowcaseProps) {
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-3">
-                      <p className="font-display text-[13.5px] leading-snug text-[var(--ink)] sm:text-[15px]">
+                      <p className="font-sans text-[13px] leading-snug font-bold text-[var(--ink)] sm:text-[14px]">
                         {gift.name}
                       </p>
                       <div className="mt-1.5 flex items-center justify-between">

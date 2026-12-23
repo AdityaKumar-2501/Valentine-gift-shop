@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Plus } from 'lucide-react';
+import { ArrowUpRight, Check, Plus, ShoppingBag, Star } from 'lucide-react';
 import { CategoryBadge } from '@/components/ui/CategoryBadge';
 import { useCatalog } from '@/context/CatalogContext';
 import { sectionsConfig } from '@/content/sections.config';
@@ -68,7 +68,7 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
       {/* Card metadata */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-[1.42rem] leading-snug tracking-[-0.015em] text-[var(--ink)]">
+          <h3 className="font-sans text-[1.08rem] leading-snug font-bold tracking-[-0.015em] text-[var(--ink)]">
             <button
               type="button"
               onClick={() => onOpen(gift)}
@@ -77,7 +77,7 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
               {gift.name}
             </button>
           </h3>
-          <span className="shrink-0 text-[15px] font-semibold text-[var(--accent)] tabular-nums">
+          <span className="font-sans shrink-0 text-[15px] font-bold text-[var(--accent)] tabular-nums">
             {formatPrice(gift.price)}
           </span>
         </div>
@@ -86,7 +86,27 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
           {gift.shortDescription}
         </p>
 
-        <div className="mt-4 pt-1">
+        {/* Per-item orders count & review rating */}
+        <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--ink-muted)]">
+          <span className="inline-flex items-center gap-1 font-medium text-[var(--ink)] tabular-nums">
+            <Star className="h-3 w-3 fill-[var(--accent)] text-[var(--accent)]" />
+            <span>{(gift.rating ?? 4.9).toFixed(1)}</span>
+            {gift.reviewCount ? (
+              <span className="font-normal text-[var(--ink-muted)]">
+                ({gift.reviewCount})
+              </span>
+            ) : null}
+          </span>
+          <span aria-hidden="true" className="opacity-45">
+            ·
+          </span>
+          <span className="inline-flex items-center gap-1 tabular-nums">
+            <ShoppingBag className="h-3 w-3 text-[var(--accent)]/80" />
+            <span>{(gift.ordersCount ?? 0).toLocaleString('en-US')} ordered</span>
+          </span>
+        </div>
+
+        <div className="mt-3.5 border-t border-[var(--border)] pt-3.5">
           <button
             type="button"
             onClick={() => onOpen(gift)}

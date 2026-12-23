@@ -24,6 +24,9 @@ export interface GiftItem {
   status: GiftStatus;
   featured?: boolean;
   ribbonColor?: string;
+  ordersCount?: number;
+  rating?: number;
+  reviewCount?: number;
 }
 
 export interface ParcelSelection {
