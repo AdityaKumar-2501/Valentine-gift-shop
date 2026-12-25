@@ -42,7 +42,7 @@ export function StorefrontClient() {
       <Navbar />
 
       <main className="relative z-10">
-        <HeroSection />
+        <HeroSection gifts={publishedGifts} onOpenGift={setSelectedGift} />
         {sectionsConfig.marquee.enabled && (
           <MarqueeBand items={marqueeItems} />
         )}

@@ -1,15 +1,21 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Heart } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { RevealText } from '@/components/motion/RevealText';
-import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
+import { HeroInteractiveShowcase } from '@/components/motion/HeroInteractiveShowcase';
 import { OccasionToggle } from '@/components/ui/OccasionToggle';
 import { useOccasion } from '@/context/OccasionContext';
 import { sectionsConfig } from '@/content/sections.config';
 import { SILK_EASE } from '@/lib/motion';
+import type { GiftItem } from '@/types/catalog';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  gifts: GiftItem[];
+  onOpenGift?: (gift: GiftItem) => void;
+}
+
+export function HeroSection({ gifts, onOpenGift }: HeroSectionProps) {
   const { hero } = sectionsConfig;
   const { preset } = useOccasion();
 
@@ -83,36 +89,14 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right full-bleed studio photograph column */}
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-auto lg:min-h-full">
-          <ParallaxFrame offset={22} className="h-full w-full">
-            <motion.img
-              src={hero.image}
-              alt={hero.imageAlt}
-              initial={{ scale: 1.09, opacity: 0.85 }}
-              animate={{ scale: 1.0, opacity: 1 }}
-              transition={{ duration: 1.15, ease: SILK_EASE }}
-              className="h-full w-full object-cover object-center"
-            />
-          </ParallaxFrame>
-
-          {/* Floating editorial badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.72, delay: 0.56, ease: SILK_EASE }}
-            className="absolute top-3.5 left-3.5 sm:top-6 sm:left-6"
-          >
-            <motion.span
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="font-tag inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.11em] text-[var(--accent)] uppercase shadow-[0_10px_28px_rgba(45,25,32,0.12)] backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.13em]"
-            >
-              <Heart className="h-3.5 w-3.5 fill-none stroke-[1.9]" />
-              <span>{hero.imageBadge}</span>
-            </motion.span>
-          </motion.div>
-        </div>
+        {/* Right interactive 3D tilt & shoppable lookbook showcase */}
+        <HeroInteractiveShowcase
+          image={hero.image}
+          imageAlt={hero.imageAlt}
+          badgeText={hero.imageBadge}
+          gifts={gifts}
+          onOpenGift={onOpenGift}
+        />
       </div>
     </section>
   );

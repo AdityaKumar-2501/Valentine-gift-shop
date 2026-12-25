@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Clock,
@@ -15,6 +16,7 @@ import { useOccasion } from '@/context/OccasionContext';
 import { siteConfig } from '@/content/site.config';
 import { buildWhatsAppUrl } from '@/lib/contact';
 import { getDaysUntil } from '@/lib/format';
+import { SILK_EASE, SOFT_VIEWPORT } from '@/lib/motion';
 
 export function Footer() {
   const { preset } = useOccasion();
@@ -30,7 +32,13 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 mx-auto max-w-[1260px] px-4 pt-8 pb-10 sm:px-8 sm:pt-14 sm:pb-14">
-      <div className="overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-blush)] px-6 py-11 sm:rounded-[30px] sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={SOFT_VIEWPORT}
+        transition={{ duration: 0.72, ease: SILK_EASE }}
+        className="overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-blush)] px-6 py-11 sm:rounded-[30px] sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+      >
         {/* Top CTA band */}
         <div className="flex flex-col justify-between gap-8 border-b border-[var(--border-strong)]/80 pb-12 lg:flex-row lg:items-end">
           <div className="max-w-xl">
@@ -229,7 +237,7 @@ export function Footer() {
             <span>{siteConfig.footer.copyright}</span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

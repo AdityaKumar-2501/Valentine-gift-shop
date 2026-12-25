@@ -26,7 +26,7 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96, y: 12 }}
       transition={{ duration: 0.52, delay: Math.min(index * 0.05, 0.25), ease: SILK_EASE }}
-      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_24px_rgba(45,25,32,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--border-strong)] hover:shadow-[0_20px_48px_rgba(115,28,55,0.1)]"
+      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_24px_rgba(45,25,32,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--border-strong)] hover:shadow-[0_20px_48px_rgba(115,28,55,0.1)] active:scale-[0.988]"
     >
       {/* Full-bleed editorial image frame */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-muted)]">
@@ -40,6 +40,11 @@ export function GiftCard({ gift, index = 0, onOpen }: GiftCardProps) {
             src={gift.image}
             alt={gift.name}
             className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
+          {/* Subtle satin light sheen sweeping softly across photo on hover */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/22 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
           />
         </button>
 

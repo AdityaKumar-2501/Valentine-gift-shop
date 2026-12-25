@@ -220,7 +220,7 @@ Petal & Parcel/
 │   ├── components/
 │   │   ├── Providers.tsx                  # MotionConfig + OccasionProvider + CatalogProvider
 │   │   ├── ui/                            # BrandMark, Button, CategoryBadge, Modal, OccasionToggle, Toast
-│   │   ├── motion/                        # FloatingPetals, MarqueeBand, ParallaxFrame, RevealText, RibbonCurtain, ScrollProgress
+│   │   ├── motion/                        # FloatingPetals, HeroInteractiveShowcase, MarqueeBand, ParallaxFrame, RevealText, RibbonCurtain, ScrollProgress
 │   │   ├── layout/                        # AnnouncementBar, Navbar, Footer
 │   │   ├── storefront/                    # StorefrontClient, HeroSection, MoodStrip, UnwrapShowcase, CatalogSection, GiftCard, GiftDetailModal, ParcelDrawer, SocialProofSection
 │   │   └── contact/                       # ContactClient (WA/IG cards + inquiry builder)
@@ -349,12 +349,14 @@ Linked to a gift via **`giftId`**, enabling each review to appear in both the gl
 | Component | Technique | Purpose |
 | --- | --- | --- |
 | `FloatingPetals.tsx` | Pure CSS GPU keyframes (`petal-drift`) + dual side rails (`lg:w-[max(3.5rem,calc((100vw-1260px)/2))]`) | Continuous calm cherry blossom (`sakura`) & rose petal shower confined strictly to empty left/right margins |
+| `HeroInteractiveShowcase.tsx` | Framer Motion 3D `rotateX`/`rotateY` springs + dynamic cursor sheen + interactive hotspots | Keeps the hero studio photo crisp while adding tactile depth and shoppable pins that preview/open real gifts |
 | `ScrollProgress.tsx` | Framer Motion `useScroll` + `useSpring` | Hairline burgundy reading progress bar across the top edge |
 | `RevealText.tsx` | Framer Motion slide-up mask (`pt-[0.12em] pb-[0.48em] -mb-[0.34em]`) | Prevents clipping deep `Pacifico` / serif descenders while animating headline entrances |
 | `ParallaxFrame.tsx` | Framer Motion `useScroll` + `useTransform` | Subtle scroll-linked depth zoom on the hero studio photograph |
 | `MarqueeBand.tsx` | CSS infinite marquee (`26s`) tilted satin-ribbon strip (`-rotate-[1.35deg]`) | High-contrast burgundy ribbon with pause-on-hover and live occasion highlight |
-| `UnwrapShowcase.tsx` | Desktop: rAF monotonic CSS vars (`--unwrap-op` clamped `0 → 1` at `3/4` scroll). Mobile: `AnimatePresence` tap box | Honest, bug-free interactive unwrapping on both desktop and mobile |
+| `UnwrapShowcase.tsx` | Desktop: rAF monotonic CSS-var satin curtain reveal (`--unwrap-op` clamped `0 → 1` at `3/4` scroll) + progress bar. Mobile: tappable photographic satin curtains + `P&P` wax seal revealing a 2×2 grid | Luxury unboxing reveal with zero flat CSS box shapes on both desktop and mobile |
 | `RibbonCurtain.tsx` | Dual parting silk panels (`CURTAIN_EASE`) | Refined unwrapping reveal when opening any gift modal or `/gifts/[slug]` page |
+| `SocialProofSection.tsx` | Animated count-up stats + occasion filter tabs + featured Polaroid love-note spotlight (Helpful ♥ + WhatsApp shortcut) synced to a horizontal snap-scroll deck with auto-play, counter, progress bar & dots | Turns reviews into an interactive editorial lookbook experience on desktop and mobile |
 | `OccasionToggle.tsx` & `CatalogSection.tsx` | Shared-element Framer Motion `layoutId` pills | Tactile sliding wine indicator on toggles and category filters |
 
 ---
